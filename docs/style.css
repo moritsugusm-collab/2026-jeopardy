@@ -280,3 +280,59 @@ button:hover {
   max-width: 400px;
 }
 
+
+/* QUESTION SCORING AREA */
+
+.scoringArea {
+  max-width: 450px;
+  margin: 25px auto;
+  padding: 15px;
+  border: 2px solid #f5c542;
+  background: #071b68;
+}
+
+.scoringArea h3 {
+  color: #f5c542;
+  margin-top: 5px;
+  margin-bottom: 15px;
+}
+
+.scoringRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid #3450a0;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.scoringRow:last-child {
+  border-bottom: none;
+}
+
+.correctButton,
+.incorrectButton {
+  width: 45px;
+  height: 42px;
+  padding: 5px;
+  margin: 3px;
+  font-size: 22px;
+  color: white;
+}
+
+.correctButton {
+  background: #16834a;
+}
+
+.correctButton:hover {
+  background: #20a65f;
+}
+
+.incorrectButton {
+  background: #c03939;
+}
+
+.incorrectButton:hover {
+  background: #e04b4b;
+}
