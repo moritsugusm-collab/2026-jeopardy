@@ -343,19 +343,15 @@ function closeQuestion() {
   const remaining =
     document.querySelectorAll("#board .tile:not(.used)");
 
-  // Has the board been cleared?
-
   if (remaining.length === 0) {
 
     if (currentRound === 1) {
 
-     showRoundTransition();
-   
-   } else {
-   
-     startFinalJeopardy();
+      showRoundTransition();
 
-}
+    } else {
+
+      startFinalJeopardy();
 
     }
 
