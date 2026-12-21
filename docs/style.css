@@ -241,3 +241,42 @@ button:hover {
     padding: 10px;
   }
 }
+
+/* FINAL JEOPARDY */
+
+#finalJeopardy {
+  background: #102b91;
+  border: 4px solid #f5c542;
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 40px 20px;
+  min-height: 300px;
+}
+
+.finalTitle {
+  color: #f5c542;
+  font-size: 48px;
+}
+
+#finalCategory {
+  color: #f5c542;
+  font-size: 38px;
+}
+
+#finalQuestionText {
+  font-size: 30px;
+  margin: 30px;
+}
+
+#finalAnswer {
+  color: #f5c542;
+  font-size: 32px;
+}
+
+.finalTeam {
+  border: 2px solid #f5c542;
+  padding: 15px;
+  margin: 20px auto;
+  max-width: 400px;
+}
+
