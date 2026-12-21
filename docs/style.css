@@ -31,22 +31,22 @@ header h1 {
 #scores {
   display: flex;
   justify-content: center;
-  gap: 30px;
-  margin: 20px;
+  gap: 15px;
+  margin: 20px auto;
+  max-width: 850px;
 }
 
 .team {
   background: #102b91;
   border: 2px solid #f5c542;
   padding: 15px;
-  min-width: 160px;
+  min-width: 0;
+  width: 33.33%;
 }
 
 .team input {
-  display: block;
   width: 100%;
-  margin: 8px auto;
-  padding: 6px;
+  padding: 8px;
   text-align: center;
   font-weight: bold;
 }
