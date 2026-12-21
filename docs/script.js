@@ -263,6 +263,16 @@ function openQuestion(category, row, tile) {
 
   }
 
+   // Update team names on scoring buttons
+   
+   for (let i = 1; i <= 3; i++) {
+   
+     document.getElementById("questionTeam" + i).textContent =
+       document.getElementById("team" + i + "Name").value ||
+       "Team " + i;
+   
+   }
+   
   // Show question screen
 
   board.style.display = "none";
