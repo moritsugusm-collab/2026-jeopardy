@@ -2,248 +2,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Jeopardy Game</title>
-<style>
-  body {
-    background: #071b68;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    margin: 0;
-    padding: 20px;
-  }
-
-  h1 {
-    color: #f5c542;
-    font-size: 42px;
-  }
-
-  #board {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
-    max-width: 1000px;
-    margin: 25px auto;
-  }
-
-  .category, .tile {
-    background: #102b91;
-    border: 2px solid #f5c542;
-    padding: 18px 5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    min-height: 65px;
-  }
-
-  .category {
-    color: white;
-    font-size: 17px;
-  }
-
-  .tile {
-    color: #f5c542;
-    font-size: 27px;
-    cursor: pointer;
-  }
-
-  .tile:hover {
-    background: #2549c4;
-  }
-
-  .tile.used {
-    visibility: hidden;
-    cursor: default;
-  }
-
-  #questionBox {
-    display: none;
-    background: #102b91;
-    border: 3px solid #f5c542;
-    padding: 30px;
-    max-width: 650px;
-    margin: 25px auto;
-  }
-
-  #question {
-    font-size: 30px;
-    margin: 25px 0;
-  }
-
-  button {
-    background: #f5c542;
-    color: #071b68;
-    border: none;
-    padding: 12px 22px;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-    margin: 8px;
-  }
-
-  #answer {
-    display: none;
-    font-size: 24px;
-    color: #f5c542;
-    margin: 20px;
-  }
-
-  #scores {
-    font-size: 20px;
-    margin: 20px;
-  }
-
-  @media (max-width: 600px) {
-    #board { gap: 4px; }
-    .category { font-size: 11px; padding: 5px; }
-    .tile { font-size: 18px; padding: 5px; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Jeopardy Game</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<h1>JEOPARDY!</h1>
+  <header>
+    <h1>JEOPARDY!</h1>
+    <div id="roundTitle">ROUND 1</div>
+  </header>
 
-<div id="scores">
-  Team 1: <span id="score1">0</span>
-  &nbsp; | &nbsp;
-  Team 2: <span id="score2">0</span>
-</div>
+  <!-- Scoreboard -->
+  <div id="scores">
+    <div class="team">
+      <label for="team1Name">Team 1</label>
+      <input id="team1Name" value="Team 1">
+      <div class="score" id="score1">$0</div>
+    </div>
 
-<div id="board"></div>
+    <div class="team">
+      <label for="team2Name">Team 2</label>
+      <input id="team2Name" value="Team 2">
+      <div class="score" id="score2">$0</div>
+    </div>
+  </div>
 
-<div id="questionBox">
-  <h2 id="category"></h2>
-  <div id="question"></div>
-  <img id="questionImage" style="
-    display:none;
-    max-width:100%;
-    max-height:350px;
-    object-fit:contain;
-    margin:20px auto;
-  ">
-  <div id="answer"></div>
+  <!-- Game board -->
+  <main id="board"></main>
 
-  <button onclick="showAnswer()">Reveal Answer</button>
-  <br>
-  <button onclick="score(1)">Team 1 Correct (+)</button>
-  <button onclick="score(2)">Team 2 Correct (+)</button>
-  <br>
-  <button onclick="closeQuestion()">Back to Board</button>
-</div>
+  <!-- Question screen -->
+  <section id="questionBox" class="hidden">
 
-<script>
-const categories = [
-  "Science",
-  "History",
-  "Movies",
-  "Geography",
-  "Sports"
-];
+    <h2 id="category"></h2>
 
-const questions = [
-  [
-    ["What planet is known as the Red Planet?", "Mars"],
-    ["What gas do plants absorb?", "Carbon dioxide"],
-    ["What is H2O commonly called?", "Water"],
-    ["What is the center of an atom called?", "The nucleus"],
-    ["What is the closest star to Earth?", "The Sun"]
-  ],
-  [
-    ["Who was the first US president?", "George Washington"],
-    ["In what year did World War II end?", "1945"],
-    ["Which ancient civilization built the pyramids of Giza?", "The Egyptians"],
-    ["Who was known as the Maid of Orléans?", "Joan of Arc"],
-    ["Where did the Renaissance begin?", "Italy"]
-  ],
-  [
-    ["Who played Jack in Titanic?", "Leonardo DiCaprio"],
-    ["What is the name of the snowman in Frozen?", "Olaf"],
-    ["Which movie features a character named Darth Vader?", "Star Wars"],
-    ["What is the name of the cowboy in Toy Story?", "Woody"],
-    ["Which superhero is also known as the Dark Knight?", "Batman"]
-  ],
-  [
-    ["What is the capital of France?", "Paris"],
-    ["What is the largest ocean?", "Pacific Ocean"],
-    ["Which country has the city of Tokyo?", "Japan"],
-    ["What is the smallest continent?", "Australia"],
-    ["Which river runs through Egypt?", "The Nile"]
-  ],
-  [
-    ["How many players are on a soccer team on the field?", "11"],
-    ["How many rings are on the Olympic flag?", "5"],
-    ["In which sport is the term 'love' used?", "Tennis"],
-    ["What sport uses a puck?", "Hockey"],
-    ["How many bases are on a baseball field?", "4"]
-  ]
-];
+    <div id="question"></div>
 
-let currentValue = 0;
-let currentQuestion = null;
-let scores = [0, 0];
+    <img id="questionImage" alt="Question image">
 
-const board = document.getElementById("board");
+    <div id="answer"></div>
 
-// Create category headings
-categories.forEach(category => {
-  const heading = document.createElement("div");
-  heading.className = "category";
-  heading.textContent = category;
-  board.appendChild(heading);
-});
+    <img id="answerImage" alt="Answer image">
 
-// Create question tiles
-for (let row = 0; row < 5; row++) {
-  for (let col = 0; col < 5; col++) {
-    const tile = document.createElement("div");
-    tile.className = "tile";
-    tile.textContent = "$" + ((row + 1) * 100);
+    <div class="controls">
+      <button onclick="showAnswer()">Reveal Answer</button>
+    </div>
 
-    tile.onclick = () => openQuestion(col, row, tile);
-    board.appendChild(tile);
-  }
-}
+    <div class="controls">
+      <button onclick="score(1)">Team 1 Correct (+)</button>
+      <button onclick="score(2)">Team 2 Correct (+)</button>
+    </div>
 
-function openQuestion(category, row, tile) {
-  if (tile.classList.contains("used")) return;
+    <button class="backButton" onclick="closeQuestion()">
+      Back to Board
+    </button>
 
-  currentValue = (row + 1) * 100;
-  currentQuestion = tile;
+  </section>
 
-  document.getElementById("category").textContent =
-    categories[category] + " - $" + currentValue;
+  <!-- Round transition -->
+  <section id="roundTransition" class="hidden">
+    <h1 id="transitionTitle">DOUBLE JEOPARDY!</h1>
+    <h2 id="transitionSubtitle">ROUND 2</h2>
+    <p id="transitionMessage">
+      All questions are now worth DOUBLE!
+    </p>
+    <button id="startRoundButton" onclick="startRound2()">
+      START ROUND 2
+    </button>
+  </section>
 
-  document.getElementById("question").textContent =
-    questions[category][row][0];
+  <!-- Final game screen -->
+  <section id="gameComplete" class="hidden">
+    <h1>GAME COMPLETE!</h1>
+    <h2>Final Scores</h2>
+    <p id="finalScores"></p>
+    <h2 id="winner"></h2>
+    <button onclick="location.reload()">NEW GAME</button>
+  </section>
 
-  document.getElementById("answer").textContent =
-    questions[category][row][1];
-
-  document.getElementById("answer").style.display = "none";
-  document.getElementById("questionBox").style.display = "block";
-  board.style.display = "none";
-}
-
-function showAnswer() {
-  document.getElementById("answer").style.display = "block";
-}
-
-function score(team) {
-  scores[team - 1] += currentValue;
-  document.getElementById("score" + team).textContent =
-    scores[team - 1];
-}
-
-function closeQuestion() {
-  currentQuestion.classList.add("used");
-  document.getElementById("questionBox").style.display = "none";
-  board.style.display = "grid";
-}
-</script>
+  <script src="script.js"></script>
 
 </body>
 </html>
