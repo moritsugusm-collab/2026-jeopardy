@@ -1,0 +1,424 @@
+
+/* =================================
+   JEOPARDY QUESTIONS
+================================= */
+
+const categories = [
+  "Science",
+  "History",
+  "Movies",
+  "Geography",
+  "Sports"
+];
+
+/*
+Each question uses this format:
+
+[
+  "Question",
+  "Answer",
+  "Question image (optional)",
+  "Answer image (optional)"
+]
+
+Image paths are relative to docs/.
+*/
+
+// ROUND 1
+
+const round1Questions = [
+
+  [
+    ["What planet is known as the Red Planet?", "Mars"],
+    ["What gas do plants absorb?", "Carbon dioxide"],
+    ["What is H2O commonly called?", "Water"],
+    ["What is the center of an atom called?", "The nucleus"],
+    ["What is the closest star to Earth?", "The Sun"]
+  ],
+
+  [
+    ["Who was the first US president?", "George Washington"],
+    ["In what year did World War II end?", "1945"],
+    ["Which civilization built the pyramids of Giza?", "The Egyptians"],
+    ["Who was known as the Maid of Orleans?", "Joan of Arc"],
+    ["Where did the Renaissance begin?", "Italy"]
+  ],
+
+  [
+    ["Who played Jack in Titanic?", "Leonardo DiCaprio"],
+    ["What is the snowman's name in Frozen?", "Olaf"],
+    ["Which movie features Darth Vader?", "Star Wars"],
+    ["What is the cowboy's name in Toy Story?", "Woody"],
+    ["Which superhero is known as the Dark Knight?", "Batman"]
+  ],
+
+  [
+    ["What is the capital of France?", "Paris"],
+    ["What is the largest ocean?", "Pacific Ocean"],
+    ["Which country has the city of Tokyo?", "Japan"],
+    ["What is the smallest continent?", "Australia"],
+    ["Which river runs through Egypt?", "The Nile"]
+  ],
+
+  [
+    ["How many players are on a soccer team?", "11"],
+    ["How many rings are on the Olympic flag?", "5"],
+    ["In which sport is the term love used?", "Tennis"],
+    ["What sport uses a puck?", "Hockey"],
+    ["How many bases are on a baseball field?", "4"]
+  ]
+
+];
+
+
+// ROUND 2 - DOUBLE JEOPARDY
+
+const round2Questions = [
+
+  [
+    ["What is the largest planet?", "Jupiter"],
+    ["What is the chemical symbol for gold?", "Au"],
+    ["What is the hardest natural substance?", "Diamond"],
+    ["What is the process of plants making food?", "Photosynthesis"],
+    ["What is the closest large galaxy to the Milky Way?", "Andromeda"]
+  ],
+
+  [
+    ["Who was the first woman to fly solo across the Atlantic?", "Amelia Earhart"],
+    ["In what year did the Berlin Wall fall?", "1989"],
+    ["Who was the first emperor of Rome?", "Augustus"],
+    ["Which ship sank in 1912?", "Titanic"],
+    ["Who painted the Mona Lisa?", "Leonardo da Vinci"]
+  ],
+
+  [
+    ["Which movie features Forrest Gump?", "Forrest Gump"],
+    ["Who directed Jurassic Park?", "Steven Spielberg"],
+    ["What is the fictional African country in Black Panther?", "Wakanda"],
+    ["Which actor played Iron Man?", "Robert Downey Jr."],
+    ["What is Harry Potter's owl called?", "Hedwig"]
+  ],
+
+  [
+    ["What is the capital of Australia?", "Canberra"],
+    ["Which country has the most natural lakes?", "Canada"],
+    ["What is the longest river in South America?", "Amazon River"],
+    ["Which continent contains the Sahara Desert?", "Africa"],
+    ["What is the capital of South Korea?", "Seoul"]
+  ],
+
+  [
+    ["How many holes are in a standard golf round?", "18"],
+    ["What country is credited with inventing table tennis?", "England"],
+    ["How many points is a touchdown worth?", "6"],
+    ["What sport uses a pommel horse?", "Gymnastics"],
+    ["How long is an Olympic swimming pool?", "50 metres"]
+  ]
+
+];
+
+
+/* =================================
+   GAME VARIABLES
+================================= */
+
+let currentRound = 1;
+
+let currentQuestions = round1Questions;
+
+let currentValue = 0;
+
+let currentQuestion = null;
+
+let scores = [0, 0];
+
+let selectedTeam = null;
+
+
+/* =================================
+   BOARD CREATION
+================================= */
+
+const board = document.getElementById("board");
+
+function buildBoard() {
+
+  board.innerHTML = "";
+
+  // Category headings
+
+  categories.forEach(category => {
+
+    const heading = document.createElement("div");
+
+    heading.className = "category";
+
+    heading.textContent = category;
+
+    board.appendChild(heading);
+
+  });
+
+
+  // Question tiles
+
+  for (let row = 0; row < 5; row++) {
+
+    for (let col = 0; col < 5; col++) {
+
+      const tile = document.createElement("div");
+
+      tile.className = "tile";
+
+      tile.textContent =
+        "$" + ((row + 1) * 100 * currentRound);
+
+      tile.onclick = () => {
+
+        openQuestion(col, row, tile);
+
+      };
+
+      board.appendChild(tile);
+
+    }
+
+  }
+
+}
+
+
+/* =================================
+   OPEN QUESTION
+================================= */
+
+function openQuestion(category, row, tile) {
+
+  if (tile.classList.contains("used")) return;
+
+  currentValue = (row + 1) * 100 * currentRound;
+
+  currentQuestion = tile;
+
+  const data = currentQuestions[category][row];
+
+  document.getElementById("category").textContent =
+    categories[category] + " - $" + currentValue;
+
+  document.getElementById("question").textContent = data[0];
+
+  // Question image
+
+  const questionImage =
+    document.getElementById("questionImage");
+
+  if (data[2]) {
+
+    questionImage.src = data[2];
+
+    questionImage.style.display = "block";
+
+  } else {
+
+    questionImage.style.display = "none";
+
+    questionImage.removeAttribute("src");
+
+  }
+
+  // Answer text
+
+  document.getElementById("answer").textContent = data[1];
+
+  document.getElementById("answer").style.display = "none";
+
+  // Answer image
+
+  const answerImage =
+    document.getElementById("answerImage");
+
+  if (data[3]) {
+
+    answerImage.src = data[3];
+
+    answerImage.style.display = "none";
+
+  } else {
+
+    answerImage.style.display = "none";
+
+    answerImage.removeAttribute("src");
+
+  }
+
+  // Show question screen
+
+  board.style.display = "none";
+
+  document.getElementById("questionBox").classList.remove("hidden");
+
+}
+
+
+/* =================================
+   REVEAL ANSWER
+================================= */
+
+function showAnswer() {
+
+  document.getElementById("answer").style.display = "block";
+
+  const answerImage =
+    document.getElementById("answerImage");
+
+  if (answerImage.getAttribute("src")) {
+
+    answerImage.style.display = "block";
+
+  }
+
+}
+
+
+/* =================================
+   SCOREKEEPING
+================================= */
+
+function score(team) {
+
+  scores[team - 1] += currentValue;
+
+  updateScores();
+
+}
+
+function updateScores() {
+
+  document.getElementById("score1").textContent =
+    "$" + scores[0];
+
+  document.getElementById("score2").textContent =
+    "$" + scores[1];
+
+}
+
+
+/* =================================
+   CLOSE QUESTION
+================================= */
+
+function closeQuestion() {
+
+  currentQuestion.classList.add("used");
+
+  document.getElementById("questionBox").classList.add("hidden");
+
+  const remaining =
+    document.querySelectorAll("#board .tile:not(.used)");
+
+  // Has the board been cleared?
+
+  if (remaining.length === 0) {
+
+    if (currentRound === 1) {
+
+      showRoundTransition();
+
+    } else {
+
+      finishGame();
+
+    }
+
+  } else {
+
+    board.style.display = "grid";
+
+  }
+
+}
+
+
+/* =================================
+   ROUND 2 TRANSITION
+================================= */
+
+function showRoundTransition() {
+
+  board.style.display = "none";
+
+  document.getElementById("roundTransition")
+    .classList.remove("hidden");
+
+}
+
+function startRound2() {
+
+  currentRound = 2;
+
+  currentQuestions = round2Questions;
+
+  document.getElementById("roundTransition")
+    .classList.add("hidden");
+
+  document.getElementById("roundTitle").textContent =
+    "DOUBLE JEOPARDY - ROUND 2";
+
+  buildBoard();
+
+  board.style.display = "grid";
+
+}
+
+
+/* =================================
+   FINISH GAME
+================================= */
+
+function finishGame() {
+
+  board.style.display = "none";
+
+  document.getElementById("gameComplete")
+    .classList.remove("hidden");
+
+  const name1 =
+    document.getElementById("team1Name").value || "Team 1";
+
+  const name2 =
+    document.getElementById("team2Name").value || "Team 2";
+
+  document.getElementById("finalScores").textContent =
+    name1 + ": $" + scores[0] +
+    " | " +
+    name2 + ": $" + scores[1];
+
+  let winnerText;
+
+  if (scores[0] > scores[1]) {
+
+    winnerText = name1 + " WINS!";
+
+  } else if (scores[1] > scores[0]) {
+
+    winnerText = name2 + " WINS!";
+
+  } else {
+
+    winnerText = "IT'S A TIE!";
+
+  }
+
+  document.getElementById("winner").textContent =
+    winnerText;
+
+}
+
+
+/* =================================
+   START GAME
+================================= */
+
+buildBoard();
+
+updateScores();
