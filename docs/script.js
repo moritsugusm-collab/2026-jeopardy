@@ -130,7 +130,7 @@ let currentValue = 0;
 
 let currentQuestion = null;
 
-let scores = [0, 0];
+let scores = [0, 0, 0];
 
 let selectedTeam = null;
 
@@ -294,11 +294,18 @@ function score(team) {
 
 function updateScores() {
 
-  document.getElementById("score1").textContent =
-    "$" + scores[0];
+  for (let i = 1; i <= 3; i++) {
 
-  document.getElementById("score2").textContent =
-    "$" + scores[1];
+    document.getElementById("score" + i).textContent =
+      "$" + scores[i - 1];
+
+    const finalScore = document.getElementById("finalScore" + i);
+
+    if (finalScore) {
+      finalScore.textContent = "$" + scores[i - 1];
+    }
+
+  }
 
 }
 
@@ -409,12 +416,13 @@ function startFinalJeopardy() {
 
 function showFinalStep() {
 
-  for (let i = 1; i <= 4; i++) {
+  for (let i = 1; i <= 3; i++) {
 
-    document.getElementById("finalStep" + i)
-      .classList.add("hidden");
+  document.getElementById("finalTeam" + i + "Name").textContent =
+    document.getElementById("team" + i + "Name").value ||
+    "Team " + i;
 
-  }
+}
 
   document.getElementById("finalStep" + finalStep)
     .classList.remove("hidden");
@@ -505,40 +513,38 @@ updateScores = function() {
 
 function finishGame() {
 
-  board.style.display = "none";
+  document.getElementById("finalJeopardy")
+    .classList.add("hidden");
 
   document.getElementById("gameComplete")
     .classList.remove("hidden");
 
-  const name1 =
-    document.getElementById("team1Name").value || "Team 1";
+  const names = [];
 
-  const name2 =
-    document.getElementById("team2Name").value || "Team 2";
+  for (let i = 1; i <= 3; i++) {
 
-  document.getElementById("finalScores").textContent =
-    name1 + ": $" + scores[0] +
-    " | " +
-    name2 + ": $" + scores[1];
-
-  let winnerText;
-
-  if (scores[0] > scores[1]) {
-
-    winnerText = name1 + " WINS!";
-
-  } else if (scores[1] > scores[0]) {
-
-    winnerText = name2 + " WINS!";
-
-  } else {
-
-    winnerText = "IT'S A TIE!";
+    names.push(
+      document.getElementById("team" + i + "Name").value ||
+      "Team " + i
+    );
 
   }
 
+  document.getElementById("finalScores").textContent =
+    names.map((name, i) =>
+      name + ": $" + scores[i]
+    ).join(" | ");
+
+  const highestScore = Math.max(...scores);
+
+  const winners = names.filter((name, i) =>
+    scores[i] === highestScore
+  );
+
   document.getElementById("winner").textContent =
-    winnerText;
+    winners.length === 1
+      ? winners[0] + " WINS!"
+      : "IT'S A TIE: " + winners.join(", ") + "!";
 
 }
 
