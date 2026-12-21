@@ -296,7 +296,7 @@ function showAnswer() {
    SCOREKEEPING
 ================================= */
 
-function score(team) {
+function score(team, result) {
 
   scores[team - 1] += currentValue * result;
 
