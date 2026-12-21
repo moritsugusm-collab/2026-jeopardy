@@ -334,6 +334,7 @@ function updateScores() {
    CLOSE QUESTION
 ================================= */
 
+
 function closeQuestion() {
 
   currentQuestion.classList.add("used");
@@ -362,6 +363,7 @@ function closeQuestion() {
   }
 
 }
+
 
 
 /* =================================
