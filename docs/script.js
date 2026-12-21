@@ -426,12 +426,6 @@ function startFinalJeopardy() {
 
   // Show team names and scores on answer screen
 
-  document.getElementById("finalTeam1Name").textContent =
-    document.getElementById("team1Name").value || "Team 1";
-
-  document.getElementById("finalTeam2Name").textContent =
-    document.getElementById("team2Name").value || "Team 2";
-
   document.getElementById("finalJeopardy")
     .classList.remove("hidden");
 
@@ -466,11 +460,6 @@ function showFinalStep() {
       "Team " + i;
 
   }
-
-  // Everything below this point can remain as it is.
-
-  document.getElementById("finalStep" + finalStep)
-    .classList.remove("hidden");
 
 
   // Fill in the category
