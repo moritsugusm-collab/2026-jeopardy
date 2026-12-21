@@ -64,17 +64,36 @@
       <button onclick="showAnswer()">Reveal Answer</button>
     </div>
 
-
-    <div class="controls">
-      <button onclick="score(1, 1)">Team 1 Correct (+)</button>
-      <button onclick="score(1, -1)">Team 1 Incorrect (−)</button>
+    <div class="scoringArea">
     
-      <button onclick="score(2, 1)">Team 2 Correct (+)</button>
-      <button onclick="score(2, -1)">Team 2 Incorrect (−)</button>
+      <h3>SCORE THIS QUESTION</h3>
     
-      <button onclick="score(3, 1)">Team 3 Correct (+)</button>
-      <button onclick="score(3, -1)">Team 3 Incorrect (−)</button>
+      <div class="scoringRow">
+        <span id="questionTeam1">Team 1</span>
+        <div>
+          <button class="correctButton" onclick="score(1, 1)">✓</button>
+          <button class="incorrectButton" onclick="score(1, -1)">✕</button>
+        </div>
+      </div>
+    
+      <div class="scoringRow">
+        <span id="questionTeam2">Team 2</span>
+        <div>
+          <button class="correctButton" onclick="score(2, 1)">✓</button>
+          <button class="incorrectButton" onclick="score(2, -1)">✕</button>
+        </div>
+      </div>
+    
+      <div class="scoringRow">
+        <span id="questionTeam3">Team 3</span>
+        <div>
+          <button class="correctButton" onclick="score(3, 1)">✓</button>
+          <button class="incorrectButton" onclick="score(3, -1)">✕</button>
+        </div>
+      </div>
+    
     </div>
+
 
 
     <button class="backButton" onclick="closeQuestion()">
