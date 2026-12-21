@@ -1,0 +1,243 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #071b68;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+header h1 {
+  color: #f5c542;
+  font-size: 48px;
+  margin: 10px;
+  text-shadow: 3px 3px #000;
+}
+
+#roundTitle {
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* SCOREBOARD */
+
+#scores {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 20px;
+}
+
+.team {
+  background: #102b91;
+  border: 2px solid #f5c542;
+  padding: 15px;
+  min-width: 160px;
+}
+
+.team input {
+  display: block;
+  width: 100%;
+  margin: 8px auto;
+  padding: 6px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.score {
+  color: #f5c542;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* GAME BOARD */
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  max-width: 1100px;
+  margin: 25px auto;
+}
+
+.category,
+.tile {
+  background: #102b91;
+  border: 2px solid #f5c542;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  padding: 15px 5px;
+}
+
+.category {
+  font-size: 18px;
+  min-height: 75px;
+}
+
+.tile {
+  color: #f5c542;
+  font-size: 30px;
+  min-height: 90px;
+  cursor: pointer;
+}
+
+.tile:hover {
+  background: #2549c4;
+  transform: scale(1.02);
+}
+
+.tile.used {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* QUESTION SCREEN */
+
+#questionBox {
+  background: #102b91;
+  border: 4px solid #f5c542;
+  padding: 35px 20px;
+  max-width: 850px;
+  margin: 30px auto;
+  min-height: 300px;
+}
+
+#category {
+  color: #f5c542;
+  font-size: 24px;
+}
+
+#question {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 30px 0;
+}
+
+#answer {
+  display: none;
+  color: #f5c542;
+  font-size: 28px;
+  font-weight: bold;
+  margin: 25px;
+}
+
+/* IMAGES */
+
+#questionImage,
+#answerImage {
+  display: none;
+  max-width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  margin: 20px auto;
+  border: 2px solid #f5c542;
+}
+
+/* BUTTONS */
+
+button {
+  background: #f5c542;
+  color: #071b68;
+  border: none;
+  padding: 14px 22px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px;
+  border-radius: 5px;
+}
+
+button:hover {
+  background: #ffe58a;
+}
+
+.backButton {
+  margin-top: 25px;
+}
+
+.controls {
+  margin: 10px;
+}
+
+/* ROUND TRANSITION */
+
+#roundTransition,
+#gameComplete {
+  background: #102b91;
+  border: 4px solid #f5c542;
+  max-width: 750px;
+  margin: 50px auto;
+  padding: 40px 20px;
+}
+
+#roundTransition h1,
+#gameComplete h1 {
+  color: #f5c542;
+  font-size: 42px;
+}
+
+#roundTransition p {
+  font-size: 22px;
+}
+
+/* HIDDEN ELEMENTS */
+
+.hidden {
+  display: none !important;
+}
+
+/* MOBILE SUPPORT */
+
+@media (max-width: 600px) {
+
+  body {
+    padding: 8px;
+  }
+
+  header h1 {
+    font-size: 34px;
+  }
+
+  #board {
+    gap: 4px;
+  }
+
+  .category {
+    font-size: 11px;
+    padding: 5px 2px;
+    min-height: 55px;
+  }
+
+  .tile {
+    font-size: 18px;
+    min-height: 60px;
+    padding: 5px;
+  }
+
+  #question {
+    font-size: 23px;
+  }
+
+  #scores {
+    gap: 8px;
+  }
+
+  .team {
+    min-width: 0;
+    width: 50%;
+  }
+
+  button {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
