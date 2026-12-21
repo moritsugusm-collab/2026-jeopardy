@@ -311,6 +311,19 @@ button:hover {
   border-bottom: none;
 }
 
+.scoringRow {
+  min-height: 60px;
+}
+
+.scoringRow span {
+  text-align: left;
+  flex: 1;
+}
+
+.scoringRow button {
+  margin: 3px;
+}
+
 .correctButton,
 .incorrectButton {
   width: 45px;
@@ -335,4 +348,9 @@ button:hover {
 
 .incorrectButton:hover {
   background: #e04b4b;
+}
+
+.correctButton:active,
+.incorrectButton:active {
+  transform: scale(0.92);
 }
