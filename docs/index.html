@@ -73,14 +73,83 @@
     </button>
   </section>
 
-  <!-- Final game screen -->
-  <section id="gameComplete" class="hidden">
-    <h1>GAME COMPLETE!</h1>
-    <h2>Final Scores</h2>
-    <p id="finalScores"></p>
-    <h2 id="winner"></h2>
-    <button onclick="location.reload()">NEW GAME</button>
-  </section>
+  
+<!-- FINAL JEOPARDY -->
+
+<section id="finalJeopardy" class="hidden">
+
+  <!-- STEP 1: TITLE -->
+  <div id="finalStep1">
+    <h1 class="finalTitle">FINAL JEOPARDY!</h1>
+    <button onclick="nextFinalStep()">CONTINUE</button>
+  </div>
+
+  <!-- STEP 2: CATEGORY -->
+  <div id="finalStep2" class="hidden">
+    <h1 id="finalCategory"></h1>
+    <button onclick="nextFinalStep()">REVEAL QUESTION</button>
+  </div>
+
+  <!-- STEP 3: QUESTION -->
+  <div id="finalStep3" class="hidden">
+    <h2 id="finalQuestionText"></h2>
+    <img id="finalQuestionImage" alt="Final Jeopardy question image">
+    <button onclick="nextFinalStep()">REVEAL ANSWER</button>
+  </div>
+
+  <!-- STEP 4: ANSWER AND SCORING -->
+  <div id="finalStep4" class="hidden">
+
+    <h2 id="finalAnswer"></h2>
+
+    <img id="finalAnswerImage" alt="Final Jeopardy answer image">
+
+    <hr>
+
+    <h2>FINAL SCORE ADJUSTMENTS</h2>
+
+    <div class="finalTeam">
+      <h3 id="finalTeam1Name">Team 1</h3>
+      <div class="score" id="finalScore1">$0</div>
+
+      <button onclick="adjustScore(1, 100)">+ $100</button>
+      <button onclick="adjustScore(1, -100)">- $100</button>
+
+      <button onclick="adjustScore(1, 500)">+ $500</button>
+      <button onclick="adjustScore(1, -500)">- $500</button>
+    </div>
+
+    <div class="finalTeam">
+      <h3 id="finalTeam2Name">Team 2</h3>
+      <div class="score" id="finalScore2">$0</div>
+
+      <button onclick="adjustScore(2, 100)">+ $100</button>
+      <button onclick="adjustScore(2, -100)">- $100</button>
+
+      <button onclick="adjustScore(2, 500)">+ $500</button>
+      <button onclick="adjustScore(2, -500)">- $500</button>
+    </div>
+
+    <button onclick="finishGame()">SHOW FINAL RESULTS</button>
+
+  </div>
+
+</section>
+
+<!-- GAME COMPLETE -->
+<section id="gameComplete" class="hidden">
+
+  <h1>GAME COMPLETE!</h1>
+
+  <h2>Final Scores</h2>
+
+  <p id="finalScores"></p>
+
+  <h2 id="winner"></h2>
+
+  <button onclick="location.reload()">NEW GAME</button>
+
+</section>
 
   <script src="script.js"></script>
 
