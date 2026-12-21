@@ -16,19 +16,33 @@
   </header>
 
   <!-- Scoreboard -->
+
+<!-- SCOREBOARD -->
   <div id="scores">
+  
     <div class="team">
-      <label for="team1Name">Team 1</label>
       <input id="team1Name" value="Team 1">
       <div class="score" id="score1">$0</div>
+      <button onclick="adjustScore(1, 100)">+</button>
+      <button onclick="adjustScore(1, -100)">−</button>
     </div>
-
+  
     <div class="team">
-      <label for="team2Name">Team 2</label>
       <input id="team2Name" value="Team 2">
       <div class="score" id="score2">$0</div>
+      <button onclick="adjustScore(2, 100)">+</button>
+      <button onclick="adjustScore(2, -100)">−</button>
     </div>
+  
+    <div class="team">
+      <input id="team3Name" value="Team 3">
+      <div class="score" id="score3">$0</div>
+      <button onclick="adjustScore(3, 100)">+</button>
+      <button onclick="adjustScore(3, -100)">−</button>
+    </div>
+  
   </div>
+
 
   <!-- Game board -->
   <main id="board"></main>
@@ -50,10 +64,18 @@
       <button onclick="showAnswer()">Reveal Answer</button>
     </div>
 
+
     <div class="controls">
-      <button onclick="score(1)">Team 1 Correct (+)</button>
-      <button onclick="score(2)">Team 2 Correct (+)</button>
+      <button onclick="score(1, 1)">Team 1 Correct (+)</button>
+      <button onclick="score(1, -1)">Team 1 Incorrect (−)</button>
+    
+      <button onclick="score(2, 1)">Team 2 Correct (+)</button>
+      <button onclick="score(2, -1)">Team 2 Incorrect (−)</button>
+    
+      <button onclick="score(3, 1)">Team 3 Correct (+)</button>
+      <button onclick="score(3, -1)">Team 3 Incorrect (−)</button>
     </div>
+
 
     <button class="backButton" onclick="closeQuestion()">
       Back to Board
@@ -108,29 +130,41 @@
 
     <h2>FINAL SCORE ADJUSTMENTS</h2>
 
+    
+<h2>FINAL SCORE ADJUSTMENTS</h2>
+
     <div class="finalTeam">
       <h3 id="finalTeam1Name">Team 1</h3>
       <div class="score" id="finalScore1">$0</div>
-
+    
       <button onclick="adjustScore(1, 100)">+ $100</button>
       <button onclick="adjustScore(1, -100)">- $100</button>
-
       <button onclick="adjustScore(1, 500)">+ $500</button>
       <button onclick="adjustScore(1, -500)">- $500</button>
     </div>
-
+    
     <div class="finalTeam">
       <h3 id="finalTeam2Name">Team 2</h3>
       <div class="score" id="finalScore2">$0</div>
-
+    
       <button onclick="adjustScore(2, 100)">+ $100</button>
       <button onclick="adjustScore(2, -100)">- $100</button>
-
       <button onclick="adjustScore(2, 500)">+ $500</button>
       <button onclick="adjustScore(2, -500)">- $500</button>
     </div>
-
+    
+    <div class="finalTeam">
+      <h3 id="finalTeam3Name">Team 3</h3>
+      <div class="score" id="finalScore3">$0</div>
+    
+      <button onclick="adjustScore(3, 100)">+ $100</button>
+      <button onclick="adjustScore(3, -100)">- $100</button>
+      <button onclick="adjustScore(3, 500)">+ $500</button>
+      <button onclick="adjustScore(3, -500)">- $500</button>
+    </div>
+    
     <button onclick="finishGame()">SHOW FINAL RESULTS</button>
+
 
   </div>
 
