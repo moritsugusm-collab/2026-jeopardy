@@ -117,6 +117,18 @@ const round2Questions = [
 
 ];
 
+const finalJeopardy = {
+  category: "Famous Landmarks",
+
+  question: "Which famous landmark was gifted to the United States by France?",
+
+  answer: "The Statue of Liberty",
+
+  questionImage: "",
+
+  answerImage: ""
+};
+
 
 /* =================================
    GAME VARIABLES
@@ -286,7 +298,15 @@ function showAnswer() {
 
 function score(team) {
 
-  scores[team - 1] += currentValue;
+  scores[team - 1] += currentValue * result;
+
+  updateScores();
+
+}
+
+function adjustScore(team, amount) {
+
+  scores[team - 1] += amount;
 
   updateScores();
 
@@ -329,11 +349,13 @@ function closeQuestion() {
 
     if (currentRound === 1) {
 
-      showRoundTransition();
+     showRoundTransition();
+   
+   } else {
+   
+     startFinalJeopardy();
 
-    } else {
-
-      finishGame();
+}
 
     }
 
@@ -416,13 +438,28 @@ function startFinalJeopardy() {
 
 function showFinalStep() {
 
+  // Hide all Final Jeopardy steps
+  for (let i = 1; i <= 4; i++) {
+
+    document.getElementById("finalStep" + i)
+      .classList.add("hidden");
+
+  }
+
+  // Show the current step
+  document.getElementById("finalStep" + finalStep)
+    .classList.remove("hidden");
+
+  // Update team names
   for (let i = 1; i <= 3; i++) {
 
-  document.getElementById("finalTeam" + i + "Name").textContent =
-    document.getElementById("team" + i + "Name").value ||
-    "Team " + i;
+    document.getElementById("finalTeam" + i + "Name").textContent =
+      document.getElementById("team" + i + "Name").value ||
+      "Team " + i;
 
-}
+  }
+
+  // Everything below this point can remain as it is.
 
   document.getElementById("finalStep" + finalStep)
     .classList.remove("hidden");
@@ -487,23 +524,6 @@ function nextFinalStep() {
   }
 
 }
-
-
-// Keep scoreboard updated on the answer screen
-
-const originalUpdateScores = updateScores;
-
-updateScores = function() {
-
-  originalUpdateScores();
-
-  document.getElementById("finalScore1").textContent =
-    "$" + scores[0];
-
-  document.getElementById("finalScore2").textContent =
-    "$" + scores[1];
-
-};
 
 
 
