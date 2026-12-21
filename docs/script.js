@@ -372,6 +372,134 @@ function startRound2() {
 
 
 /* =================================
+   FINAL JEOPARDY
+================================= */
+
+let finalStep = 1;
+
+
+// Start Final Jeopardy after Round 2
+
+function startFinalJeopardy() {
+
+  board.style.display = "none";
+
+  document.getElementById("roundTitle").textContent =
+    "FINAL JEOPARDY";
+
+  // Show team names and scores on answer screen
+
+  document.getElementById("finalTeam1Name").textContent =
+    document.getElementById("team1Name").value || "Team 1";
+
+  document.getElementById("finalTeam2Name").textContent =
+    document.getElementById("team2Name").value || "Team 2";
+
+  document.getElementById("finalJeopardy")
+    .classList.remove("hidden");
+
+  finalStep = 1;
+
+  showFinalStep();
+
+}
+
+
+// Display the current Final Jeopardy screen
+
+function showFinalStep() {
+
+  for (let i = 1; i <= 4; i++) {
+
+    document.getElementById("finalStep" + i)
+      .classList.add("hidden");
+
+  }
+
+  document.getElementById("finalStep" + finalStep)
+    .classList.remove("hidden");
+
+
+  // Fill in the category
+
+  document.getElementById("finalCategory").textContent =
+    finalJeopardy.category;
+
+
+  // Fill in the question
+
+  document.getElementById("finalQuestionText").textContent =
+    finalJeopardy.question;
+
+
+  // Fill in the answer
+
+  document.getElementById("finalAnswer").textContent =
+    finalJeopardy.answer;
+
+
+  // Optional images
+
+  const qImage =
+    document.getElementById("finalQuestionImage");
+
+  const aImage =
+    document.getElementById("finalAnswerImage");
+
+  qImage.style.display = "none";
+  aImage.style.display = "none";
+
+  if (finalJeopardy.questionImage) {
+
+    qImage.src = finalJeopardy.questionImage;
+    qImage.style.display = "block";
+
+  }
+
+  if (finalJeopardy.answerImage) {
+
+    aImage.src = finalJeopardy.answerImage;
+    aImage.style.display = "block";
+
+  }
+
+}
+
+
+// Move to the next screen
+
+function nextFinalStep() {
+
+  if (finalStep < 4) {
+
+    finalStep++;
+
+    showFinalStep();
+
+  }
+
+}
+
+
+// Keep scoreboard updated on the answer screen
+
+const originalUpdateScores = updateScores;
+
+updateScores = function() {
+
+  originalUpdateScores();
+
+  document.getElementById("finalScore1").textContent =
+    "$" + scores[0];
+
+  document.getElementById("finalScore2").textContent =
+    "$" + scores[1];
+
+};
+
+
+
+/* =================================
    FINISH GAME
 ================================= */
 
