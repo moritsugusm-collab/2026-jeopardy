@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Jeopardy Game</title>
+<style>
+  body {
+    background: #071b68;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h1 {
+    color: #f5c542;
+    font-size: 42px;
+  }
+
+  #board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    max-width: 1000px;
+    margin: 25px auto;
+  }
+
+  .category, .tile {
+    background: #102b91;
+    border: 2px solid #f5c542;
+    padding: 18px 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    min-height: 65px;
+  }
+
+  .category {
+    color: white;
+    font-size: 17px;
+  }
+
+  .tile {
+    color: #f5c542;
+    font-size: 27px;
+    cursor: pointer;
+  }
+
+  .tile:hover {
+    background: #2549c4;
+  }
+
+  .tile.used {
+    visibility: hidden;
+    cursor: default;
+  }
+
+  #questionBox {
+    display: none;
+    background: #102b91;
+    border: 3px solid #f5c542;
+    padding: 30px;
+    max-width: 650px;
+    margin: 25px auto;
+  }
+
+  #question {
+    font-size: 30px;
+    margin: 25px 0;
+  }
+
+  button {
+    background: #f5c542;
+    color: #071b68;
+    border: none;
+    padding: 12px 22px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px;
+  }
+
+  #answer {
+    display: none;
+    font-size: 24px;
+    color: #f5c542;
+    margin: 20px;
+  }
+
+  #scores {
+    font-size: 20px;
+    margin: 20px;
+  }
+
+  @media (max-width: 600px) {
+    #board { gap: 4px; }
+    .category { font-size: 11px; padding: 5px; }
+    .tile { font-size: 18px; padding: 5px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>JEOPARDY!</h1>
+
+<div id="scores">
+  Team 1: <span id="score1">0</span>
+  &nbsp; | &nbsp;
+  Team 2: <span id="score2">0</span>
+</div>
+
+<div id="board"></div>
+
+<div id="questionBox">
+  <h2 id="category"></h2>
+  <div id="question"></div>
+  <div id="answer"></div>
+
+  <button onclick="showAnswer()">Reveal Answer</button>
+  <br>
+  <button onclick="score(1)">Team 1 Correct (+)</button>
+  <button onclick="score(2)">Team 2 Correct (+)</button>
+  <br>
+  <button onclick="closeQuestion()">Back to Board</button>
+</div>
+
+<script>
+const categories = [
+  "Science",
+  "History",
+  "Movies",
+  "Geography",
+  "Sports"
+];
+
+const questions = [
+  [
+    ["What planet is known as the Red Planet?", "Mars"],
+    ["What gas do plants absorb?", "Carbon dioxide"],
+    ["What is H2O commonly called?", "Water"],
+    ["What is the center of an atom called?", "The nucleus"],
+    ["What is the closest star to Earth?", "The Sun"]
+  ],
+  [
+    ["Who was the first US president?", "George Washington"],
+    ["In what year did World War II end?", "1945"],
+    ["Which ancient civilization built the pyramids of Giza?", "The Egyptians"],
+    ["Who was known as the Maid of Orléans?", "Joan of Arc"],
+    ["Where did the Renaissance begin?", "Italy"]
+  ],
+  [
+    ["Who played Jack in Titanic?", "Leonardo DiCaprio"],
+    ["What is the name of the snowman in Frozen?", "Olaf"],
+    ["Which movie features a character named Darth Vader?", "Star Wars"],
+    ["What is the name of the cowboy in Toy Story?", "Woody"],
+    ["Which superhero is also known as the Dark Knight?", "Batman"]
+  ],
+  [
+    ["What is the capital of France?", "Paris"],
+    ["What is the largest ocean?", "Pacific Ocean"],
+    ["Which country has the city of Tokyo?", "Japan"],
+    ["What is the smallest continent?", "Australia"],
+    ["Which river runs through Egypt?", "The Nile"]
+  ],
+  [
+    ["How many players are on a soccer team on the field?", "11"],
+    ["How many rings are on the Olympic flag?", "5"],
+    ["In which sport is the term 'love' used?", "Tennis"],
+    ["What sport uses a puck?", "Hockey"],
+    ["How many bases are on a baseball field?", "4"]
+  ]
+];
+
+let currentValue = 0;
+let currentQuestion = null;
+let scores = [0, 0];
+
+const board = document.getElementById("board");
+
+// Create category headings
+categories.forEach(category => {
+  const heading = document.createElement("div");
+  heading.className = "category";
+  heading.textContent = category;
+  board.appendChild(heading);
+});
+
+// Create question tiles
+for (let row = 0; row < 5; row++) {
+  for (let col = 0; col < 5; col++) {
+    const tile = document.createElement("div");
+    tile.className = "tile";
+    tile.textContent = "$" + ((row + 1) * 100);
+
+    tile.onclick = () => openQuestion(col, row, tile);
+    board.appendChild(tile);
+  }
+}
+
+function openQuestion(category, row, tile) {
+  if (tile.classList.contains("used")) return;
+
+  currentValue = (row + 1) * 100;
+  currentQuestion = tile;
+
+  document.getElementById("category").textContent =
+    categories[category] + " - $" + currentValue;
+
+  document.getElementById("question").textContent =
+    questions[category][row][0];
+
+  document.getElementById("answer").textContent =
+    questions[category][row][1];
+
+  document.getElementById("answer").style.display = "none";
+  document.getElementById("questionBox").style.display = "block";
+  board.style.display = "none";
+}
+
+function showAnswer() {
+  document.getElementById("answer").style.display = "block";
+}
+
+function score(team) {
+  scores[team - 1] += currentValue;
+  document.getElementById("score" + team).textContent =
+    scores[team - 1];
+}
+
+function closeQuestion() {
+  currentQuestion.classList.add("used");
+  document.getElementById("questionBox").style.display = "none";
+  board.style.display = "grid";
+}
+</script>
+
+</body>
+</html>
