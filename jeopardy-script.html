@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeopardy Game</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #071b55;
+        color: white;
+        text-align: center;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 42px;
+        color: #ffcc00;
+        text-shadow: 2px 2px black;
+    }
+
+    .scoreboard {
+        font-size: 24px;
+        margin: 20px;
+    }
+
+    .board {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    .category {
+        background: #092c85;
+        padding: 20px 5px;
+        font-weight: bold;
+        font-size: 16px;
+        border: 2px solid white;
+        min-height: 55px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .clue {
+        background: #092c85;
+        color: #ffcc00;
+        border: 2px solid white;
+        font-size: 28px;
+        font-weight: bold;
+        padding: 25px 5px;
+        cursor: pointer;
+        min-height: 60px;
+    }
+
+    .clue:hover {
+        background: #1745b5;
+    }
+
+    .clue.used {
+        visibility: hidden;
+        cursor: default;
+    }
+
+    .modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.85);
+        justify-content: center;
+        align-items: center;
+        padding: 15px;
+    }
+
+    .modal-content {
+        background: #092c85;
+        border: 4px solid #ffcc00;
+        padding: 30px;
+        width: 90%;
+        max-width: 600px;
+        border-radius: 10px;
+    }
+
+    #question {
+        font-size: 26px;
+        margin: 25px 0;
+    }
+
+    #answer {
+        display: none;
+        font-size: 22px;
+        color: #ffcc00;
+        margin: 20px;
+    }
+
+    button {
+        background: #ffcc00;
+        color: #071b55;
+        border: none;
+        padding: 12px 20px;
+        margin: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: white;
+    }
+
+    @media(max-width: 600px) {
+        .board {
+            gap: 4px;
+        }
+        .category {
+            font-size: 11px;
+            padding: 8px 2px;
+        }
+        .clue {
+            font-size: 18px;
+            padding: 12px 2px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>JEOPARDY!</h1>
+
+<div class="scoreboard">
+    Score: $<span id="score">0</span>
+</div>
+
+<div class="board" id="board"></div>
+
+<button onclick="resetGame()">Reset Game</button>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h2 id="category"></h2>
+        <h2 id="value"></h2>
+
+        <div id="question"></div>
+
+        <div id="answer"></div>
+
+        <button onclick="showAnswer()">Show Answer</button>
+        <button onclick="scoreQuestion(true)">Correct + Points</button>
+        <button onclick="scoreQuestion(false)">Incorrect - Points</button>
+        <button onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<script>
+
+const categories = [
+    {
+        name: "SCIENCE",
+        questions: [
+            ["What planet is known as the Red Planet?", "Mars"],
+            ["What gas do plants absorb?", "Carbon dioxide"],
+            ["What is the center of an atom called?", "The nucleus"],
+            ["What is H2O commonly known as?", "Water"],
+            ["What force keeps us on the ground?", "Gravity"]
+        ]
+    },
+    {
+        name: "HISTORY",
+        questions: [
+            ["Who was the first president of the United States?", "George Washington"],
+            ["What ancient civilization built the pyramids at Giza?", "The Egyptians"],
+            ["In what year did World War II end?", "1945"],
+            ["Who was known as the Maid of Orléans?", "Joan of Arc"],
+            ["Where did the Renaissance begin?", "Italy"]
+        ]
+    },
+    {
+        name: "SPORTS",
+        questions: [
+            ["How many players are on a basketball team on the court?", "Five"],
+            ["What sport uses a puck?", "Hockey"],
+            ["How many bases are on a baseball field?", "Four"],
+            ["What country hosted the 2016 Summer Olympics?", "Brazil"],
+            ["What is a score of zero called in tennis?", "Love"]
+        ]
+    },
+    {
+        name: "MOVIES",
+        questions: [
+            ["Who is the cowboy in Toy Story?", "Woody"],
+            ["What is the name of Harry Potter's school?", "Hogwarts"],
+            ["Who directed Jurassic Park?", "Steven Spielberg"],
+            ["What movie features a snowman named Olaf?", "Frozen"],
+            ["What superhero is also known as the Dark Knight?", "Batman"]
+        ]
+    },
+    {
+        name: "GEOGRAPHY",
+        questions: [
+            ["What is the largest ocean?", "Pacific Ocean"],
+            ["What country is home to the Eiffel Tower?", "France"],
+            ["What is the capital of Canada?", "Ottawa"],
+            ["What is the longest river in Africa?", "The Nile"],
+            ["What continent is Brazil in?", "South America"]
+        ]
+    }
+];
+
+const values = [200, 400, 600, 800, 1000];
+
+let score = 0;
+let currentValue = 0;
+let currentClue = null;
+
+function buildBoard() {
+    const board = document.getElementById("board");
+    board.innerHTML = "";
+
+    categories.forEach((category, col) => {
+        const heading = document.createElement("div");
+        heading.className = "category";
+        heading.textContent = category.name;
+        board.appendChild(heading);
+    });
+
+    values.forEach((value, row) => {
+        categories.forEach((category, col) => {
+            const button = document.createElement("button");
+            button.className = "clue";
+            button.textContent = "$" + value;
+
+            button.onclick = () => openClue(col, row, button);
+
+            board.appendChild(button);
+        });
+    });
+}
+
+function openClue(col, row, button) {
+    if (button.classList.contains("used")) return;
+
+    currentClue = button;
+    currentValue = values[row];
+
+    document.getElementById("category").textContent =
+        categories[col].name;
+
+    document.getElementById("value").textContent =
+        "$" + currentValue;
+
+    document.getElementById("question").textContent =
+        categories[col].questions[row][0];
+
+    document.getElementById("answer").textContent =
+        "Answer: " + categories[col].questions[row][1];
+
+    document.getElementById("answer").style.display = "none";
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+function showAnswer() {
+    document.getElementById("answer").style.display = "block";
+}
+
+function scoreQuestion(correct) {
+    if (!currentClue) return;
+
+    score += correct ? currentValue : -currentValue;
+
+    document.getElementById("score").textContent = score;
+
+    currentClue.classList.add("used");
+
+    closeModal();
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+    currentClue = null;
+}
+
+function resetGame() {
+    score = 0;
+    document.getElementById("score").textContent = score;
+    closeModal();
+    buildBoard();
+}
+
+buildBoard();
+
+</script>
+
+</body>
+</html>
