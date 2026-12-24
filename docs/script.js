@@ -11,6 +11,59 @@ const categories = [
   "Sports"
 ];
 
+/* =================================
+   BLITZ QUESTIONS - ROUND 2 SPORTS
+================================= */
+
+const blitzQuestions = [
+
+  // $200 BLITZ
+  [
+    ["What sport is played at Wimbledon?", "Tennis", "", ""],
+    ["How many players are on a basketball team on the court?", "5", "", ""],
+    ["What colour card means a player is sent off in soccer?", "Red", "", ""],
+    ["In which sport would you perform a slam dunk?", "Basketball", "", ""],
+    ["How many holes are in a standard round of golf?", "18", "", ""]
+  ],
+
+  // $400 BLITZ
+  [
+    ["What country invented judo?", "Japan", "", ""],
+    ["How many rings are on the Olympic flag?", "5", "", ""],
+    ["What trophy is awarded to NHL champions?", "Stanley Cup", "", ""],
+    ["In which sport is a shuttlecock used?", "Badminton", "", ""],
+    ["How many points is a touchdown worth?", "6", "", ""]
+  ],
+
+  // $600 BLITZ
+  [
+    ["What is the maximum score with three darts in one turn?", "180", "", ""],
+    ["Which country hosts the Tour de France?", "France", "", ""],
+    ["What is the national sport of Japan?", "Sumo wrestling", "", ""],
+    ["How many players are on a baseball team in the field?", "9", "", ""],
+    ["What sport uses the terms birdie and eagle?", "Golf", "", ""]
+  ],
+
+  // $800 BLITZ
+  [
+    ["What is the diameter of a basketball hoop in inches?", "18", "", ""],
+    ["Which country won the first FIFA World Cup?", "Uruguay", "", ""],
+    ["In which sport would you use a foil, épée or sabre?", "Fencing", "", ""],
+    ["How many minutes are in a standard professional soccer match?", "90", "", ""],
+    ["What is the term for three strikes in a row in bowling?", "Turkey", "", ""]
+  ],
+
+  // $1000 BLITZ
+  [
+    ["Which athlete is nicknamed The Lightning Bolt?", "Usain Bolt", "", ""],
+    ["What is the only Grand Slam tennis tournament played on clay?", "French Open", "", ""],
+    ["In which sport is the Ryder Cup contested?", "Golf", "", ""],
+    ["What country hosted the 2016 Summer Olympics?", "Brazil", "", ""],
+    ["How many events are in a decathlon?", "10", "", ""]
+  ]
+
+];
+
 /*
 Each question uses this format:
 
@@ -145,6 +198,22 @@ let currentQuestion = null;
 let scores = [0, 0, 0];
 
 let selectedTeam = null;
+
+/* =================================
+   BLITZ GAME VARIABLES
+================================= */
+
+let blitzTile = null;
+
+let blitzTileValue = 0;
+
+let blitzQuestionSet = [];
+
+let blitzQuestionNumber = 0;
+
+let blitzTeamNumber = 1;
+
+let blitzTeamsTried = 0;
 
 
 /* =================================
@@ -569,6 +638,161 @@ function finishGame() {
 /* =================================
    START GAME
 ================================= */
+
+/* =================================
+   BLITZ GAME FUNCTIONS
+================================= */
+
+// Start a Blitz tile
+
+function startBlitz(category, row, tile) {
+
+  blitzTile = tile;
+
+  blitzTileValue = (row + 1) * 100 * currentRound;
+
+  blitzQuestionSet = blitzQuestions[row];
+
+  blitzQuestionNumber = 0;
+
+  blitzTeamNumber = 1;
+
+  blitzTeamsTried = 0;
+
+  document.getElementById("board").style.display = "none";
+
+  document.getElementById("questionBox").classList.add("hidden");
+
+  document.getElementById("blitzBox").classList.remove("hidden");
+
+  document.getElementById("blitzTileValue").textContent =
+    "BLITZ - $" + blitzTileValue;
+
+  document.getElementById("blitzTeamName").textContent =
+    document.getElementById("team1Name").value || "Team 1";
+
+  showBlitzQuestion();
+
+}
+
+
+// Display a Blitz question
+
+function showBlitzQuestion() {
+
+  const data = blitzQuestionSet[blitzQuestionNumber];
+
+  document.getElementById("blitzProgress").textContent =
+    "QUESTION " + (blitzQuestionNumber + 1) + " OF 5";
+
+  document.getElementById("blitzQuestion").textContent =
+    data[0];
+
+  const image = document.getElementById("blitzQuestionImage");
+
+  if (data[2]) {
+
+    image.src = data[2];
+
+    image.style.display = "block";
+
+  } else {
+
+    image.style.display = "none";
+
+    image.removeAttribute("src");
+
+  }
+
+  document.getElementById("blitzNextButton").classList.remove("hidden");
+
+  document.getElementById("blitzNextTeamButton").classList.add("hidden");
+
+  document.getElementById("blitzFinishButton").classList.add("hidden");
+
+}
+
+
+// Move to the next question
+
+function nextBlitzQuestion() {
+
+  blitzQuestionNumber++;
+
+  if (blitzQuestionNumber < 5) {
+
+    showBlitzQuestion();
+
+  } else {
+
+    document.getElementById("blitzProgress").textContent =
+      "ALL 5 QUESTIONS COMPLETE!";
+
+    document.getElementById("blitzQuestion").textContent =
+      "End of this team's Blitz attempt.";
+
+    document.getElementById("blitzNextButton").classList.add("hidden");
+
+    if (blitzTeamsTried < 2) {
+
+      document.getElementById("blitzNextTeamButton").classList.remove("hidden");
+
+    } else {
+
+      document.getElementById("blitzFinishButton").classList.remove("hidden");
+
+    }
+
+  }
+
+}
+
+
+// Start the next team's attempt
+
+function startNextBlitzTeam() {
+
+  blitzTeamsTried++;
+
+  blitzTeamNumber++;
+
+  blitzQuestionNumber = 0;
+
+  document.getElementById("blitzTeamName").textContent =
+    document.getElementById("team" + blitzTeamNumber + "Name").value ||
+    "Team " + blitzTeamNumber;
+
+  showBlitzQuestion();
+
+}
+
+
+// Finish the Blitz
+
+function finishBlitz() {
+
+  blitzTile.classList.add("used");
+
+  document.getElementById("blitzBox").classList.add("hidden");
+
+  document.getElementById("blitzQuestion").textContent = "";
+
+  document.getElementById("blitzProgress").textContent = "";
+
+  const remaining =
+    document.querySelectorAll("#board .tile:not(.used)");
+
+  if (remaining.length === 0) {
+
+    startFinalJeopardy();
+
+  } else {
+
+    document.getElementById("board").style.display = "grid";
+
+  }
+
+}
 
 buildBoard();
 
