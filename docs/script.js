@@ -215,6 +215,8 @@ let blitzTeamNumber = 1;
 
 let blitzTeamsTried = 0;
 
+let blitzStartingTeam = 1;
+
 
 /* =================================
    BOARD CREATION
