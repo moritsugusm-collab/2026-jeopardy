@@ -645,6 +645,25 @@ function finishGame() {
    BLITZ GAME FUNCTIONS
 ================================= */
 
+// Choose the first team
+
+function selectBlitzTeam(team) {
+
+  blitzStartingTeam = team;
+
+  blitzTeamNumber = team;
+
+  document.getElementById("blitzTeamSelection")
+    .classList.add("hidden");
+
+  document.getElementById("blitzTeamName").textContent =
+    document.getElementById("team" + team + "Name").value ||
+    "Team " + team;
+
+  showBlitzQuestion();
+
+}
+
 // Start a Blitz tile
 
 function startBlitz(category, row, tile) {
@@ -657,9 +676,15 @@ function startBlitz(category, row, tile) {
 
   blitzQuestionNumber = 0;
 
-  blitzTeamNumber = 1;
+   blitzTeamNumber = 1;
 
   blitzTeamsTried = 0;
+
+  document.getElementById("blitzTeamSelection")
+    .classList.remove("hidden");
+
+  document.getElementById("blitzNextButton")
+    .classList.add("hidden");
 
   document.getElementById("board").style.display = "none";
 
@@ -669,11 +694,6 @@ function startBlitz(category, row, tile) {
 
   document.getElementById("blitzTileValue").textContent =
     "BLITZ - $" + blitzTileValue;
-
-  document.getElementById("blitzTeamName").textContent =
-    document.getElementById("team1Name").value || "Team 1";
-
-  showBlitzQuestion();
 
 }
 
