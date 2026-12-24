@@ -748,22 +748,19 @@ function nextBlitzQuestion() {
   } else {
 
     document.getElementById("blitzProgress").textContent =
-      "ALL 5 QUESTIONS COMPLETE!";
+      "5 QUESTIONS COMPLETE!";
 
     document.getElementById("blitzQuestion").textContent =
-      "End of this team's Blitz attempt.";
+      "This team's attempt is finished.";
 
-    document.getElementById("blitzNextButton").classList.add("hidden");
+    document.getElementById("blitzNextButton")
+      .classList.add("hidden");
 
-    if (blitzTeamsTried < 2) {
+    document.getElementById("blitzNextTeamButton")
+      .classList.remove("hidden");
 
-      document.getElementById("blitzNextTeamButton").classList.remove("hidden");
-
-    } else {
-
-      document.getElementById("blitzFinishButton").classList.remove("hidden");
-
-    }
+    document.getElementById("blitzFinishButton")
+      .classList.remove("hidden");
 
   }
 
