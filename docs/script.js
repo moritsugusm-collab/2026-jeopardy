@@ -772,17 +772,24 @@ function nextBlitzQuestion() {
 
 // Start the next team's attempt
 
-function startNextBlitzTeam() {
+// Host chooses the next team
+
+function startNextBlitzTeam(team) {
 
   blitzTeamsTried++;
 
-  blitzTeamNumber++;
+  blitzTeamNumber = team;
 
   blitzQuestionNumber = 0;
 
   document.getElementById("blitzTeamName").textContent =
-    document.getElementById("team" + blitzTeamNumber + "Name").value ||
-    "Team " + blitzTeamNumber;
+    document.getElementById("team" + team + "Name").value ||
+    "Team " + team;
+
+  document.getElementById("blitzMessage").textContent = "";
+
+  document.getElementById("blitzNextTeamButton")
+    .classList.add("hidden");
 
   showBlitzQuestion();
 
