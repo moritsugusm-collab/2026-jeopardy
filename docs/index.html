@@ -47,6 +47,62 @@
   <!-- Game board -->
   <main id="board"></main>
 
+  <!-- BLITZ QUESTION SCREEN -->
+
+  <section id="blitzBox" class="hidden">
+
+    <h1 class="blitzTitle">BLITZ ROUND!</h1>
+
+    <h2 id="blitzTileValue"></h2>
+
+    <h3 id="blitzTeamName"></h3>
+
+    <div id="blitzProgress">QUESTION 1 OF 5</div>
+
+    <div id="blitzQuestion"></div>
+
+    <div id="blitzCorrectCount">
+      Correct answers: 0 / 5
+    </div>
+
+    <div id="blitzControls">
+
+      <button class="correctButton"
+        onclick="recordBlitzAnswer(true)">
+        ✓ CORRECT
+      </button>
+
+      <button class="incorrectButton"
+        onclick="recordBlitzAnswer(false)">
+        ✕ INCORRECT
+      </button>
+
+    </div>
+
+    <h2 id="blitzMessage"></h2>
+
+    <button id="blitzNextTeamButton"
+      class="hidden"
+      onclick="startNextBlitzTeam()">
+      NEXT TEAM
+    </button>
+
+    <button id="blitzFinishButton"
+      class="hidden"
+      onclick="finishBlitz()">
+      FINISH BLITZ
+    </button>
+
+    <div id="blitzAnswerReview" class="hidden">
+
+      <h3>BLITZ ANSWERS</h3>
+
+      <ol id="blitzAnswerList"></ol>
+
+    </div>
+
+  </section>
+  
   <!-- Question screen -->
   <section id="questionBox" class="hidden">
 
