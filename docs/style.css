@@ -354,3 +354,99 @@ button:hover {
 .incorrectButton:active {
   transform: scale(0.92);
 }
+
+/* =================================
+   BLITZ ROUND
+================================= */
+
+#blitzBox {
+  background: #102b91;
+  border: 4px solid #f5c542;
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 35px 20px;
+  min-height: 400px;
+}
+
+.blitzTitle {
+  color: #f5c542;
+  font-size: 42px;
+  text-shadow: 3px 3px #000;
+}
+
+#blitzTileValue {
+  color: #f5c542;
+  font-size: 28px;
+}
+
+#blitzTeamName {
+  font-size: 25px;
+  margin: 20px;
+}
+
+#blitzProgress {
+  color: #f5c542;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 25px;
+}
+
+#blitzQuestion {
+  font-size: 30px;
+  font-weight: bold;
+  margin: 35px 0;
+  min-height: 80px;
+}
+
+#blitzCorrectCount {
+  font-size: 20px;
+  margin: 20px;
+}
+
+#blitzControls {
+  margin: 25px;
+}
+
+#blitzControls button {
+  min-width: 140px;
+  margin: 8px;
+}
+
+#blitzMessage {
+  color: #f5c542;
+  margin: 25px;
+  font-size: 25px;
+}
+
+#blitzAnswerReview {
+  border-top: 2px solid #f5c542;
+  margin-top: 30px;
+  padding-top: 20px;
+  text-align: left;
+}
+
+#blitzAnswerReview h3 {
+  color: #f5c542;
+  text-align: center;
+}
+
+#blitzAnswerList {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+
+  .blitzTitle {
+    font-size: 32px;
+  }
+
+  #blitzQuestion {
+    font-size: 23px;
+  }
+
+  #blitzControls button {
+    width: 90%;
+  }
+
+}
