@@ -87,14 +87,25 @@
     onclick="nextBlitzQuestion()">
     NEXT QUESTION
   </button>
+<!-- HOST CHOOSES THE NEXT TEAM -->
 
-  <!-- Give the next team a chance -->
-  <button
-    id="blitzNextTeamButton"
-    class="hidden"
-    onclick="startNextBlitzTeam()">
-    NEXT TEAM
+<div id="blitzNextTeamButton" class="hidden">
+
+  <h3>WHICH TEAM GOES NEXT?</h3>
+
+  <button onclick="startNextBlitzTeam(1)">
+    TEAM 1
   </button>
+
+  <button onclick="startNextBlitzTeam(2)">
+    TEAM 2
+  </button>
+
+  <button onclick="startNextBlitzTeam(3)">
+    TEAM 3
+  </button>
+
+</div>
 
   <!-- Finish after all teams have tried -->
   <button
