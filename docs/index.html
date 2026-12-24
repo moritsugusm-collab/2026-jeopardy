@@ -49,59 +49,51 @@
 
   <!-- BLITZ QUESTION SCREEN -->
 
-  <section id="blitzBox" class="hidden">
+ 
+<!-- BLITZ QUESTION SCREEN -->
 
-    <h1 class="blitzTitle">BLITZ ROUND!</h1>
+<section id="blitzBox" class="hidden">
 
-    <h2 id="blitzTileValue"></h2>
+  <h1 class="blitzTitle">BLITZ ROUND!</h1>
 
-    <h3 id="blitzTeamName"></h3>
+  <h2 id="blitzTileValue"></h2>
 
-    <div id="blitzProgress">QUESTION 1 OF 5</div>
+  <h3 id="blitzTeamName"></h3>
 
-    <div id="blitzQuestion"></div>
+  <div id="blitzProgress">
+    QUESTION 1 OF 5
+  </div>
 
-    <div id="blitzCorrectCount">
-      Correct answers: 0 / 5
-    </div>
+  <div id="blitzQuestion"></div>
 
-    <div id="blitzControls">
+  <!-- Optional question image -->
+  <img id="blitzQuestionImage" alt="Blitz question image">
 
-      <button class="correctButton"
-        onclick="recordBlitzAnswer(true)">
-        ✓ CORRECT
-      </button>
+  <!-- Move through the five questions -->
+  <button
+    id="blitzNextButton"
+    onclick="nextBlitzQuestion()">
+    NEXT QUESTION
+  </button>
 
-      <button class="incorrectButton"
-        onclick="recordBlitzAnswer(false)">
-        ✕ INCORRECT
-      </button>
+  <!-- Give the next team a chance -->
+  <button
+    id="blitzNextTeamButton"
+    class="hidden"
+    onclick="startNextBlitzTeam()">
+    NEXT TEAM
+  </button>
 
-    </div>
+  <!-- Finish after all teams have tried -->
+  <button
+    id="blitzFinishButton"
+    class="hidden"
+    onclick="finishBlitz()">
+    FINISH BLITZ
+  </button>
 
-    <h2 id="blitzMessage"></h2>
+</section>
 
-    <button id="blitzNextTeamButton"
-      class="hidden"
-      onclick="startNextBlitzTeam()">
-      NEXT TEAM
-    </button>
-
-    <button id="blitzFinishButton"
-      class="hidden"
-      onclick="finishBlitz()">
-      FINISH BLITZ
-    </button>
-
-    <div id="blitzAnswerReview" class="hidden">
-
-      <h3>BLITZ ANSWERS</h3>
-
-      <ol id="blitzAnswerList"></ol>
-
-    </div>
-
-  </section>
   
   <!-- Question screen -->
   <section id="questionBox" class="hidden">
