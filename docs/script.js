@@ -3,13 +3,31 @@
    JEOPARDY QUESTIONS
 ================================= */
 
-const categories = [
+// ROUND 1 CATEGORIES
+
+const round1Categories = [
   "Science",
   "History",
   "Movies",
   "Geography",
   "Sports"
 ];
+
+
+// ROUND 2 CATEGORIES
+
+const round2Categories = [
+  "Animals",
+  "Music",
+  "Food & Drink",
+  "Television",
+  "Sports BLITZ"
+];
+
+
+// Current categories
+
+let categories = round1Categories;
 
 /* =================================
    BLITZ QUESTIONS - ROUND 2 SPORTS
@@ -465,6 +483,8 @@ function startRound2() {
   currentRound = 2;
 
   currentQuestions = round2Questions;
+
+   categories = round2Categories;
 
   document.getElementById("roundTransition")
     .classList.add("hidden");
