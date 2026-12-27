@@ -6,10 +6,10 @@
 // ROUND 1 CATEGORIES
 
 const round1Categories = [
-  "Science",
-  "History",
-  "Movies",
-  "Geography",
+  "Days of 2026",
+  "History, Kind Of",
+  "What is THAT",
+  "Gamer Challenge",
   "Sports"
 ];
 
@@ -17,11 +17,11 @@ const round1Categories = [
 // ROUND 2 CATEGORIES
 
 const round2Categories = [
-  "Animals",
-  "Music",
-  "Food & Drink",
-  "Television",
-  "Sports BLITZ"
+  "Polls",
+  "Academic Weapons",
+  "How Many",
+  "Armed Conflicts",
+  "Blitzin"
 ];
 
 
@@ -37,7 +37,7 @@ const blitzQuestions = [
 
   // $200 BLITZ
   [
-    ["What sport is played at Wimbledon?", "Tennis", "", ""],
+    ["Grand Theft Auto IV", "November", "", ""],
     ["How many players are on a basketball team on the court?", "5", "", ""],
     ["What colour card means a player is sent off in soccer?", "Red", "", ""],
     ["In which sport would you perform a slam dunk?", "Basketball", "", ""],
