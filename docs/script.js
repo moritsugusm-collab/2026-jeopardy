@@ -217,23 +217,23 @@ let scores = [0, 0, 0];
 
 let selectedTeam = null;
 
-/* =================================
+ /* =================================
    BLITZ GAME VARIABLES
 ================================= */
 
 let blitzTile = null;
-
 let blitzTileValue = 0;
 
 let blitzQuestionSet = [];
-
 let blitzQuestionNumber = 0;
 
-let blitzTeamNumber = 1;
+let blitzTeamNumber = null;
+let blitzTeamsTried = [];
 
-let blitzTeamsTried = 0;
+let blitzCorrectAnswers = 0;
+let blitzTeamsRemaining = [1, 2, 3];
 
-let blitzStartingTeam = 1;
+let blitzComplete = false;
 
 
 /* =================================
@@ -276,9 +276,17 @@ function buildBoard() {
 
       tile.onclick = () => {
 
-        openQuestion(col, row, tile);
+  if (currentRound === 2 && col === 4) {
 
-      };
+    startBlitz(col, row, tile);
+
+  } else {
+
+    openQuestion(col, row, tile);
+
+  }
+
+};
 
       board.appendChild(tile);
 
@@ -665,26 +673,10 @@ function finishGame() {
    BLITZ GAME FUNCTIONS
 ================================= */
 
-// Choose the first team
 
-function selectBlitzTeam(team) {
-
-  blitzStartingTeam = team;
-
-  blitzTeamNumber = team;
-
-  document.getElementById("blitzTeamSelection")
-    .classList.add("hidden");
-
-  document.getElementById("blitzTeamName").textContent =
-    document.getElementById("team" + team + "Name").value ||
-    "Team " + team;
-
-  showBlitzQuestion();
-
-}
-
-// Start a Blitz tile
+/* =================================
+   START BLITZ
+================================= */
 
 function startBlitz(category, row, tile) {
 
@@ -696,15 +688,13 @@ function startBlitz(category, row, tile) {
 
   blitzQuestionNumber = 0;
 
-   blitzTeamNumber = 1;
+  blitzTeamNumber = null;
 
-  blitzTeamsTried = 0;
+  blitzTeamsTried = [];
 
-  document.getElementById("blitzTeamSelection")
-    .classList.remove("hidden");
+  blitzCorrectAnswers = 0;
 
-  document.getElementById("blitzNextButton")
-    .classList.add("hidden");
+  blitzComplete = false;
 
   document.getElementById("board").style.display = "none";
 
@@ -715,10 +705,70 @@ function startBlitz(category, row, tile) {
   document.getElementById("blitzTileValue").textContent =
     "BLITZ - $" + blitzTileValue;
 
+  document.getElementById("blitzTeamSelection").classList.remove("hidden");
+
+  document.getElementById("blitzTeamName").textContent = "";
+
+  document.getElementById("blitzQuestion").textContent = "";
+
+  document.getElementById("blitzProgress").textContent = "";
+
+  document.getElementById("blitzMessage").textContent = "";
+
+  document.getElementById("blitzNextButton").classList.add("hidden");
+
+  document.getElementById("blitzNextTeamButton").classList.add("hidden");
+
+  document.getElementById("blitzFinishButton").classList.add("hidden");
+
 }
 
 
-// Display a Blitz question
+/* =================================
+   SELECT FIRST TEAM
+================================= */
+
+function selectBlitzTeam(team) {
+
+  if (blitzTeamsTried.includes(team)) return;
+
+  startBlitzTeam(team);
+
+}
+
+
+/* =================================
+   START A TEAM'S ATTEMPT
+================================= */
+
+function startBlitzTeam(team) {
+
+  blitzTeamNumber = team;
+
+  blitzTeamsTried.push(team);
+
+  blitzCorrectAnswers = 0;
+
+  blitzQuestionNumber = 0;
+
+  document.getElementById("blitzTeamName").textContent =
+    document.getElementById("team" + team + "Name").value ||
+    "Team " + team;
+
+  document.getElementById("blitzTeamSelection").classList.add("hidden");
+
+  document.getElementById("blitzNextTeamButton").classList.add("hidden");
+
+  document.getElementById("blitzFinishButton").classList.add("hidden");
+
+  showBlitzQuestion();
+
+}
+
+
+/* =================================
+   DISPLAY BLITZ QUESTION
+================================= */
 
 function showBlitzQuestion() {
 
@@ -746,18 +796,39 @@ function showBlitzQuestion() {
 
   }
 
-  document.getElementById("blitzNextButton").classList.remove("hidden");
-
-  document.getElementById("blitzNextTeamButton").classList.add("hidden");
-
-  document.getElementById("blitzFinishButton").classList.add("hidden");
+  document.getElementById("blitzNextButton").classList.add("hidden");
 
 }
 
 
-// Move to the next question
+/* =================================
+   HOST RECORDS ANSWER
+================================= */
 
-function nextBlitzQuestion() {
+// Called by the HOST screen only.
+// Pass true for correct and false for incorrect.
+
+function recordBlitzAnswer(isCorrect) {
+
+  if (blitzComplete || blitzTeamNumber === null) return;
+
+  if (isCorrect) {
+
+    blitzCorrectAnswers++;
+
+  }
+
+  // Team wins with 3 correct answers
+
+  if (blitzCorrectAnswers >= 3) {
+
+    blitzTeamWins();
+
+    return;
+
+  }
+
+  // Move to the next question
 
   blitzQuestionNumber++;
 
@@ -767,55 +838,105 @@ function nextBlitzQuestion() {
 
   } else {
 
-    document.getElementById("blitzProgress").textContent =
-      "5 QUESTIONS COMPLETE!";
-
-    document.getElementById("blitzQuestion").textContent =
-      "This team's attempt is finished.";
-
-    document.getElementById("blitzNextButton")
-      .classList.add("hidden");
-
-    document.getElementById("blitzNextTeamButton")
-      .classList.remove("hidden");
-
-    document.getElementById("blitzFinishButton")
-      .classList.remove("hidden");
+    blitzTeamFailed();
 
   }
 
 }
 
 
-// Start the next team's attempt
+/* =================================
+   TEAM WINS BLITZ
+================================= */
 
-// Host chooses the next team
+function blitzTeamWins() {
 
-function startNextBlitzTeam(team) {
+  // Award the tile value to the winning team
+  scores[blitzTeamNumber - 1] += blitzTileValue;
 
-  blitzTeamsTried++;
+  // Update scoreboard
+  updateScores();
 
-  blitzTeamNumber = team;
+  blitzComplete = true;
 
-  blitzQuestionNumber = 0;
+  document.getElementById("blitzProgress").textContent =
+    "BLITZ COMPLETE";
 
-  document.getElementById("blitzTeamName").textContent =
-    document.getElementById("team" + team + "Name").value ||
-    "Team " + team;
+  document.getElementById("blitzQuestion").textContent =
+    "BLITZ ROUND COMPLETE!";
 
-  document.getElementById("blitzMessage").textContent = "";
+  document.getElementById("blitzNextTeamButton").classList.add("hidden");
 
-  document.getElementById("blitzNextTeamButton")
-    .classList.add("hidden");
+  document.getElementById("blitzNextButton").classList.add("hidden");
 
-  showBlitzQuestion();
+  document.getElementById("blitzFinishButton").classList.remove("hidden");
 
 }
 
 
-// Finish the Blitz
+/* =================================
+   TEAM FAILS BLITZ
+================================= */
+
+function blitzTeamFailed() {
+
+  document.getElementById("blitzProgress").textContent =
+    "TEAM ATTEMPT COMPLETE";
+
+  document.getElementById("blitzQuestion").textContent =
+    "This team's attempt is finished.";
+
+  document.getElementById("blitzNextTeamButton").classList.remove("hidden");
+
+  document.getElementById("blitzNextButton").classList.add("hidden");
+
+  // Hide teams that have already attempted
+
+  for (let i = 1; i <= 3; i++) {
+
+    const button =
+      document.querySelector(
+        `#blitzNextTeamButton button:nth-child(${i})`
+      );
+
+    button.style.display =
+      blitzTeamsTried.includes(i) ? "none" : "inline-block";
+
+  }
+
+  // If everyone has tried, allow the host to finish
+
+  if (blitzTeamsTried.length === 3) {
+
+    document.getElementById("blitzNextTeamButton").classList.add("hidden");
+
+    document.getElementById("blitzFinishButton").classList.remove("hidden");
+
+  }
+
+}
+
+
+/* =================================
+   NEXT TEAM
+================================= */
+
+function startNextBlitzTeam(team) {
+
+  if (blitzTeamsTried.includes(team)) return;
+
+  startBlitzTeam(team);
+
+}
+
+
+/* =================================
+   FINISH BLITZ
+================================= */
 
 function finishBlitz() {
+
+  blitzComplete = true;
 
   blitzTile.classList.add("used");
 
@@ -825,6 +946,8 @@ function finishBlitz() {
 
   document.getElementById("blitzProgress").textContent = "";
 
+  document.getElementById("board").style.display = "grid";
+
   const remaining =
     document.querySelectorAll("#board .tile:not(.used)");
 
@@ -832,13 +955,10 @@ function finishBlitz() {
 
     startFinalJeopardy();
 
-  } else {
-
-    document.getElementById("board").style.display = "grid";
-
   }
 
 }
+
 
 buildBoard();
 
