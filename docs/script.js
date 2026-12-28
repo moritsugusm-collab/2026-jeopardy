@@ -156,11 +156,11 @@ const round2Questions = [
   ],
 
   [
-    ["Who was the first woman to fly solo across the Atlantic?", "Amelia Earhart"],
-    ["In what year did the Berlin Wall fall?", "1989"],
-    ["Who was the first emperor of Rome?", "Augustus"],
-    ["Which ship sank in 1912?", "Titanic"],
-    ["Who painted the Mona Lisa?", "Leonardo da Vinci"]
+    [" A baseball is batted vertically with an initial speed of 45 m/s. Calculate the time before it returns to the level at which it started.", "9.2 s"],
+    ["-", "-","",""],
+    ["-", "a -198.7 J/K",""],
+    ["Name 2 soil classification categories", "Odour, Colour, Aggregates (size, how many), Moisture, Texture, Organic content, Ad-mixing"],
+    ["The intermediate host of a digenia is a: \n a) worm \n b) snail \n c) dog \n d) crab ", "b) snail"]
   ],
 
   [
