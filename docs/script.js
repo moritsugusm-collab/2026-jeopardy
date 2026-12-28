@@ -837,6 +837,7 @@ function nextBlitzQuestion() {
 
 
 
+
 function recordBlitzAnswer(isCorrect) {
 
   if (blitzComplete || blitzTeamNumber === null) return;
@@ -857,22 +858,6 @@ function recordBlitzAnswer(isCorrect) {
 
 }
 
-
-  // Move to the next question
-
-  blitzQuestionNumber++;
-
-  if (blitzQuestionNumber < 5) {
-
-    showBlitzQuestion();
-
-  } else {
-
-    blitzTeamFailed();
-
-  }
-
-}
 
 
 /* =================================
@@ -924,15 +909,14 @@ function blitzTeamFailed() {
 
   for (let i = 1; i <= 3; i++) {
 
-    const button =
-      document.querySelector(
-        `#blitzNextTeamButton button:nth-child(${i})`
-      );
+const button = document.querySelector(
+  `#blitzNextTeamButton button:nth-child(${i})`
+);
 
-    button.style.display =
-      blitzTeamsTried.includes(i) ? "none" : "inline-block";
-
-  }
+if (button) {
+  button.style.display =
+    blitzTeamsTried.includes(i) ? "none" : "inline-block";
+}
 
   // If everyone has tried, allow the host to finish
 
