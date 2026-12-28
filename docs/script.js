@@ -100,43 +100,43 @@ Image paths are relative to docs/.
 const round1Questions = [
 
   [
-    ["What planet is known as the Red Planet?", "Mars"],
-    ["What gas do plants absorb?", "Carbon dioxide"],
-    ["What is H2O commonly called?", "Water"],
-    ["What is the center of an atom called?", "The nucleus"],
-    ["What is the closest star to Earth?", "The Sun"]
+   ["What day was my grad party?", "June 19"],
+   ["What day was Baxter’s goodbye party?", "August 29"],
+    ["What day was the first beach trip of 2026?", "May 31"],
+    ["When was the final Cyberpunk session?", "July 26"],
+    ["What day was astrosquad formed? (+- 2 days)", "September 3, 2020"]
   ],
 
   [
-    ["Who was the first US president?", "George Washington"],
-    ["In what year did World War II end?", "1945"],
-    ["Which civilization built the pyramids of Giza?", "The Egyptians"],
-    ["Who was known as the Maid of Orleans?", "Joan of Arc"],
-    ["Where did the Renaissance begin?", "Italy"]
+   ["When was recreational weed legalized in Canada?", "2018"],
+   ["When did Facebook become Meta?", "2021 (October 28)"],
+    ["What was the only year Jackspecticeye was featured on Youtube Rewind?", "2016"],
+    ["What year was Die Hard released?", "1988"],
+    ["What year did Garry’s Mod get released as a standalone game on Steam?", "2006"]
   ],
 
   [
-    ["Who played Jack in Titanic?", "Leonardo DiCaprio"],
-    ["What is the snowman's name in Frozen?", "Olaf"],
-    ["Which movie features Darth Vader?", "Star Wars"],
-    ["What is the cowboy's name in Toy Story?", "Woody"],
-    ["Which superhero is known as the Dark Knight?", "Batman"]
+    ["What is this?", "Leonardo DiCaprio"],
+    ["What is this?", "Olaf"],
+    ["What is this?", "Star Wars"],
+    ["What is this?", "Woody"],
+    ["What is this?", "Batman"]
   ],
 
   [
-    ["What is the capital of France?", "Paris"],
-    ["What is the largest ocean?", "Pacific Ocean"],
-    ["Which country has the city of Tokyo?", "Japan"],
-    ["What is the smallest continent?", "Australia"],
-    ["Which river runs through Egypt?", "The Nile"]
+    ["Where’s Waldo?", "-"],
+    ["Solve a random connections", "-"],
+      ["2-star Level 2-1 in Overcooked", "-"],
+    ["Complete a level of Geometry Dash", "-"],
+   ["Kill a White-Haired Lynel with my current loadout", "-"]
   ],
 
   [
-    ["How many players are on a soccer team?", "11"],
-    ["How many rings are on the Olympic flag?", "5"],
-    ["In which sport is the term love used?", "Tennis"],
-    ["What sport uses a puck?", "Hockey"],
-    ["How many bases are on a baseball field?", "4"]
+    ["Who did the Milwaukee Brewers defeat in October to win the 2026 World Series?", "Tampa Bay Rays"],
+    ["How many games was the WNBA Valkyries vs Dream championship series?", "7"],
+    ["Who is currently last in the NHL Metropolitan division?", "Pittsburgh Penguins"],
+    ["Who won the 2026 NBA Finals MVP?", "Jalen Brunson"],
+    ["How many medals did Norway win in the 2026 Winter Olympics?", "41"]
   ]
 
 ];
