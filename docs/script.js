@@ -177,7 +177,7 @@ const round2Questions = [
     ["Trump Threatens to Make the Strait of Hormuz a U.S. Territory. Can He?", "Iran"],
     ["Coup-plotting oil fixer in a rush to save Trump’s [where] misadventure", "Venuzeula"],
     ["It’s Not Genocide, Stupid", "Israel"]
-  ]
+  ],
    
   [
     ["What is the capital of Australia?", "Canberra"],
