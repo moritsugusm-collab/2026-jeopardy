@@ -116,11 +116,11 @@ const round1Questions = [
   ],
 
   [
-    ["What is this?", "Leonardo DiCaprio"],
-    ["What is this?", "Olaf"],
-    ["What is this?", "Star Wars"],
-    ["What is this?", "Woody"],
-    ["What is this?", "Batman"]
+    ["Who is this?", "Sam","docs/image/sam.jpg"],
+    ["Who is this?", "Jensen Huang", "docs/image/jensen.png"],
+    ["What is this?", "The Cost of Silver","docs/image/slv.png"],
+    ["Who is this?", "Cora","docs/image/cora.jpg"],
+    ["Who is this?", "Ethan Klein","docs/image/ethan-klein.jpg"]
   ],
 
   [
