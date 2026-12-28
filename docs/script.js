@@ -38,46 +38,46 @@ const blitzQuestions = [
   // $200 BLITZ
   [
     ["Grand Theft Auto IV", "November", "", ""],
-    ["How many players are on a basketball team on the court?", "5", "", ""],
-    ["What colour card means a player is sent off in soccer?", "Red", "", ""],
-    ["In which sport would you perform a slam dunk?", "Basketball", "", ""],
-    ["How many holes are in a standard round of golf?", "18", "", ""]
+    ["Meccha Chameleon (for Windows)", "June", "", ""],
+    ["Control Resonant", "September (24th)", "", ""],
+    ["Big Walk", "August", "", ""],
+    ["Pokemon Pokopia", "March", "", ""]
   ],
 
   // $400 BLITZ
   [
-    ["What country invented judo?", "Japan", "", ""],
-    ["How many rings are on the Olympic flag?", "5", "", ""],
-    ["What trophy is awarded to NHL champions?", "Stanley Cup", "", ""],
-    ["In which sport is a shuttlecock used?", "Badminton", "", ""],
-    ["How many points is a touchdown worth?", "6", "", ""]
+   ["Iron Lung", "January", "", ""],
+    ["The Odyssey", "July", "", ""],
+    ["Project Hail Mary", "March", "", ""],
+    ["Backrooms", "May", "", ""],
+    ["Resident Evil", "September", "", ""]
   ],
 
   // $600 BLITZ
   [
-    ["What is the maximum score with three darts in one turn?", "180", "", ""],
-    ["Which country hosts the Tour de France?", "France", "", ""],
-    ["What is the national sport of Japan?", "Sumo wrestling", "", ""],
-    ["How many players are on a baseball team in the field?", "9", "", ""],
-    ["What sport uses the terms birdie and eagle?", "Golf", "", ""]
+    ["Stateside (Pinkpantheress & Zara Larsson) \n expectations (Olivia Rodrigo ft Chappel Roan) \n When Did You Get Hot (Sabrina Carpenter)", "expectations", "", ""],
+    ["Animal (KATSEYE) \n Lush Life (Zara Larsson) \n Swim (BTS)", "Animal", "", ""],
+    ["Hit the Wall (Gracie Abrams) \n So Easy (To Fall in Love) (Olivia Dean) \n Click Clack Symphony (RAYE)", "Click Clack Symphony", "", ""],
+    ["I Had Some Help (Post Malone & Morgan Wallen) \n Boston (Stella Lefty) \n Days Like These (Luke Combs)", "I Had Some Help", "", ""],
+    ["Last Christmas (Wham!) \n Snowman (Sia) \n The Christmas Song (Merry Christmas to You) (Nat King Cole)", "Snowman", "", ""]
   ],
 
   // $800 BLITZ
   [
-    ["What is the diameter of a basketball hoop in inches?", "18", "", ""],
-    ["Which country won the first FIFA World Cup?", "Uruguay", "", ""],
-    ["In which sport would you use a foil, épée or sabre?", "Fencing", "", ""],
-    ["How many minutes are in a standard professional soccer match?", "90", "", ""],
-    ["What is the term for three strikes in a row in bowling?", "Turkey", "", ""]
+    ["Magnezone", "No", "", ""],
+    ["Eelektross", "Yes", "", ""],
+    ["Galarian Weezing", "Yes", "", ""],
+    ["Mega Absol", "No", "", ""],
+    ["Vibrava", "Yes", "", ""]
   ],
 
   // $1000 BLITZ
   [
-    ["Which athlete is nicknamed The Lightning Bolt?", "Usain Bolt", "", ""],
-    ["What is the only Grand Slam tennis tournament played on clay?", "French Open", "", ""],
-    ["In which sport is the Ryder Cup contested?", "Golf", "", ""],
-    ["What country hosted the 2016 Summer Olympics?", "Brazil", "", ""],
-    ["How many events are in a decathlon?", "10", "", ""]
+    ["Mac", "Earth", "", ""],
+    ["Nikhil", "Fire", "", ""],
+    ["Zaki", "Air", "", ""],
+    ["Owen", "Earth", "", ""],
+    ["Rye", "Fire", "", ""]
   ]
 
 ];
