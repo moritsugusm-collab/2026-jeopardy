@@ -64,11 +64,11 @@ const blitzQuestions = [
 
   // $800 BLITZ
   [
-    ["Magnezone", "No", "", ""],
-    ["Eelektross", "Yes", "", ""],
-    ["Galarian Weezing", "Yes", "", ""],
-    ["Mega Absol", "No", "", ""],
-    ["Vibrava", "Yes", "", ""]
+    ["Magnezone", "No", "docs/image/magnezone.jpg", ""],
+    ["Eelektross", "Yes", "docs/image/eelektross.png", ""],
+    ["Galarian Weezing", "Yes", "docs/image/gal-weezin.png", ""],
+    ["Mega Absol", "No", "docs/image/absol-mega.jpg", ""],
+    ["Vibrava", "Yes", "docs/image/vibrava.png", ""]
   ],
 
   // $1000 BLITZ
@@ -157,8 +157,8 @@ const round2Questions = [
 
   [
     [" A baseball is batted vertically with an initial speed of 45 m/s. Calculate the time before it returns to the level at which it started.", "9.2 s"],
-    ["-", "-","",""],
-    ["-", "a -198.7 J/K",""],
+    ["-", "-","docs/image/qm-q.png","docs/image/qm-a.png"],
+    ["-", "a -198.7 J/K","docs/image/thermo-q.png"],
     ["Name 2 soil classification categories", "Odour, Colour, Aggregates (size, how many), Moisture, Texture, Organic content, Ad-mixing"],
     ["The intermediate host of a digenia is a: \n a) worm \n b) snail \n c) dog \n d) crab ", "b) snail"]
   ],
