@@ -810,25 +810,53 @@ function showBlitzQuestion() {
 // Called by the HOST screen only.
 // Pass true for correct and false for incorrect.
 
+
+/* =================================
+   NEXT BLITZ QUESTION
+================================= */
+
+function nextBlitzQuestion() {
+
+  if (blitzComplete || blitzTeamNumber === null) return;
+
+  // Move to the next question
+  blitzQuestionNumber++;
+
+  // Check whether the team has finished all 5 questions
+  if (blitzQuestionNumber < 5) {
+
+    showBlitzQuestion();
+
+  } else {
+
+    blitzTeamFailed();
+
+  }
+
+}
+
+
+
 function recordBlitzAnswer(isCorrect) {
 
   if (blitzComplete || blitzTeamNumber === null) return;
 
   if (isCorrect) {
-
     blitzCorrectAnswers++;
-
   }
 
   // Team wins with 3 correct answers
-
   if (blitzCorrectAnswers >= 3) {
-
     blitzTeamWins();
-
     return;
-
   }
+
+  // Show the next question button
+  document.getElementById("blitzNextButton")
+    .classList.remove("hidden");
+
+}
+
 
   // Move to the next question
 
