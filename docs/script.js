@@ -147,11 +147,12 @@ const round1Questions = [
 const round2Questions = [
 
   [
-    ["What is the largest planet?", "Jupiter"],
-    ["What is the chemical symbol for gold?", "Au"],
-    ["What is the hardest natural substance?", "Diamond"],
-    ["What is the process of plants making food?", "Photosynthesis"],
-    ["What is the closest large galaxy to the Milky Way?", "Andromeda"]
+      ["Which did the majority of wells say they could throw further: a folding chair or paperback copy of “Bridge to Terabithia”?", "Folding Chair"],
+    ["Would the majority of wells rather have constipation or diarrhea for the rest of their poops?", "Constipation"],
+    ["What came first place in the battle royale poll?", "Physical Game Cartridges"],
+         ["What crayon colour did people most want to eat?", "Blue or Purple"],
+    ["What came 2nd place in the battle royale poll?", "Breakfast"]
+
   ],
 
   [
@@ -163,13 +164,21 @@ const round2Questions = [
   ],
 
   [
-    ["Which movie features Forrest Gump?", "Forrest Gump"],
-    ["Who directed Jurassic Park?", "Steven Spielberg"],
-    ["What is the fictional African country in Black Panther?", "Wakanda"],
-    ["Which actor played Iron Man?", "Robert Downey Jr."],
-    ["What is Harry Potter's owl called?", "Hedwig"]
+    ["Across all of wells, how many houses/apartments are we in?", "14"],
+    ["How many quotes were sent in the quotes channel in 2026?", "91"],
+    ["How many Gemini sun signs are in Wells?", "???"],
+    ["How many messages has zaki sent into memes since the start of 2026? (+- 3)", "82"],
+    ["How many pings have I sent in book club announcements since the start of 2026? (+-3)", "45"]
   ],
 
+  [
+   ["Atoms Smash Japan", "World War II"],
+    ["Musk's SpaceX says it restricted satellite speeds in [where] over drone warfare", "Ukraine"],
+    ["Trump Threatens to Make the Strait of Hormuz a U.S. Territory. Can He?", "Iran"],
+    ["Coup-plotting oil fixer in a rush to save Trump’s [where] misadventure", "Venuzeula"],
+    ["It’s Not Genocide, Stupid", "Israel"]
+  ]
+   
   [
     ["What is the capital of Australia?", "Canberra"],
     ["Which country has the most natural lakes?", "Canada"],
@@ -178,22 +187,15 @@ const round2Questions = [
     ["What is the capital of South Korea?", "Seoul"]
   ],
 
-  [
-    ["How many holes are in a standard golf round?", "18"],
-    ["What country is credited with inventing table tennis?", "England"],
-    ["How many points is a touchdown worth?", "6"],
-    ["What sport uses a pommel horse?", "Gymnastics"],
-    ["How long is an Olympic swimming pool?", "50 metres"]
-  ]
 
 ];
 
 const finalJeopardy = {
-  category: "Famous Landmarks",
+  category: "Sam Pics",
 
-  question: "Which famous landmark was gifted to the United States by France?",
+  question: "How many individual Sam pics have been sent since the start of 2026? (+- 3)",
 
-  answer: "The Statue of Liberty",
+  answer: "42",
 
   questionImage: "",
 
