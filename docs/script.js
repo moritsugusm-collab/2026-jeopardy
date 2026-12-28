@@ -64,11 +64,11 @@ const blitzQuestions = [
 
   // $800 BLITZ
   [
-    ["Magnezone", "No", "docs/image/magnezone.jpg", ""],
-    ["Eelektross", "Yes", "docs/image/eelektross.png", ""],
-    ["Galarian Weezing", "Yes", "docs/image/gal-weezin.png", ""],
-    ["Mega Absol", "No", "docs/image/absol-mega.jpg", ""],
-    ["Vibrava", "Yes", "docs/image/vibrava.png", ""]
+    ["Magnezone", "No", "image/magnezone.jpg", ""],
+    ["Eelektross", "Yes", "image/eelektross.png", ""],
+    ["Galarian Weezing", "Yes", "image/gal-weezin.png", ""],
+    ["Mega Absol", "No", "image/absol-mega.jpg", ""],
+    ["Vibrava", "Yes", "image/vibrava.png", ""]
   ],
 
   // $1000 BLITZ
@@ -116,11 +116,11 @@ const round1Questions = [
   ],
 
   [
-    ["Who is this?", "Sam","docs/image/sam.jpg"],
-    ["Who is this?", "Jensen Huang", "docs/image/jensen.png"],
-    ["What is this?", "The Cost of Silver","docs/image/slv.png"],
-    ["Who is this?", "Cora","docs/image/cora.jpg"],
-    ["Who is this?", "Ethan Klein","docs/image/ethan-klein.jpg"]
+    ["Who is this?", "Sam","image/sam.jpg"],
+    ["Who is this?", "Jensen Huang", "image/jensen.png"],
+    ["What is this?", "The Cost of Silver","image/slv.png"],
+    ["Who is this?", "Cora","image/cora.jpg"],
+    ["Who is this?", "Ethan Klein","image/ethan-klein.jpg"]
   ],
 
   [
@@ -157,8 +157,8 @@ const round2Questions = [
 
   [
     [" A baseball is batted vertically with an initial speed of 45 m/s. Calculate the time before it returns to the level at which it started.", "9.2 s"],
-    ["-", "-","docs/image/qm-q.png","docs/image/qm-a.png"],
-    ["-", "a -198.7 J/K","docs/image/thermo-q.png"],
+    ["-", "-","image/qm-q.png","image/qm-a.png"],
+    ["-", "a -198.7 J/K","image/thermo-q.png"],
     ["Name 2 soil classification categories", "Odour, Colour, Aggregates (size, how many), Moisture, Texture, Organic content, Ad-mixing"],
     ["The intermediate host of a digenia is a: \n a) worm \n b) snail \n c) dog \n d) crab ", "b) snail"]
   ],
